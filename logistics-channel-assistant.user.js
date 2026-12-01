@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         物流渠道判断助手
 // @namespace    local.logistics.channel
-// @version      1.5.3
+// @version      1.6.0
 // @homepageURL  https://kuangkuang202522.github.io/logistics-channel-assistant/
 // @updateURL    https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @downloadURL  https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @supportURL   https://github.com/kuangkuang202522/logistics-channel-assistant/issues
-// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）
+// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天
 // @author       local
 // @match        https://www.mabangerp.com/*
 // @match        https://amz1.mabangerp.com/*
@@ -100,7 +100,7 @@
   const DE_TRUCK = { '铭运': '欧洲卡航-递延（不包税）', '瑞易达': '欧洲卡航-递延（不包税）' };
   const DE_TRUCK_TAX = { '铭运': '欧洲卡航-包税', '瑞易达': '中欧卡航包税' };
   const UK_AIR = { '瑞易达': '英国空运-CN', '铭运': '英国空派-递延不包税' };
-  const UK_TRUCK = { '瑞易达': '英国卡航-递延（不包税）', '铭运': '英国卡航-递延（不包税）' };
+  const UK_TRUCK = { '瑞易达': '英国卡航VAT', '铭运': '英国卡航-递延（不包税）' };
   // 瑞易达卡航：非德国、非英国（法国/意大利/西班牙/荷兰/波兰）走中欧丝路
   const EU_TRUCK = { '瑞易达': '中欧丝路' };
   const EXPRESS = { '瑞易达': 'UPS-WE特快包税' };
@@ -162,7 +162,7 @@
     '瑞易达|欧洲卡航-递延（不包税）': '欧洲卡航-递延（不包税）',
     '瑞易达|英国卡航-递延（不包税）': '英国卡航-递延（不包税）',
     '瑞易达|中欧卡航包税': '欧洲卡航-递延（不包税）',
-    '瑞易达|英国卡航VAT': '英国卡航-递延（不包税）',
+    '瑞易达|英国卡航VAT': '英国卡航VAT',
     '瑞易达|美中-美森正班卡派': '美森卡派',
     '瑞易达|美西-美森正班卡派': '美森卡派',
     '瑞易达|美国空运-CN': '美国空运-CN',
@@ -173,6 +173,8 @@
   };
   const QUEUE_KEY = 'lca_invoice_queue';
   const DRY_KEY = 'lca_dry_run';
+  // 到货时间：以生成当天为起点，按运输方式加天数（铁路按卡航口径）。
+  const ARRIVAL_DAYS = { '海运': 27, '空运': 10, '快递': 7, '卡航': 25, '铁路': 25 };
 
   let ROWS = [];
   let ROWS_SOURCE = '';
@@ -607,7 +609,7 @@
       if (!g) {
         g = {
           key, warehouseId: r.warehouseId || 0, warehouseName: r.warehouseName || '',
-          carrier: r.carrier, carrierId, channel: actualChannel,
+          carrier: r.carrier, carrierId, channel: actualChannel, method: r.method || '',
           rows: [], ids: [], shippNos: [], invalid: ''
         };
         map.set(key, g);
@@ -797,7 +799,7 @@
         ids: g.ids.slice(), shippNos: g.shippNos.slice(),
         warehouseId: g.warehouseId, warehouseName: g.warehouseName,
         carrier: g.carrier, carrierId: g.carrierId, channel: g.channel,
-        status: 'pending'
+        method: g.method || '', status: 'pending'
       })),
       current: 0,
       startedAt: Date.now()
@@ -829,6 +831,53 @@
     v.$emit('input', value);
     if (typeof v.$forceUpdate === 'function') v.$forceUpdate();
     return true;
+  }
+
+  function formatYmd(date) {
+    const p = n => String(n).padStart(2, '0');
+    return date.getFullYear() + '-' + p(date.getMonth() + 1) + '-' + p(date.getDate());
+  }
+
+  function arrivalDateForMethod(method, base) {
+    const days = ARRIVAL_DAYS[method];
+    if (typeof days !== 'number') return '';
+    const d = base ? new Date(base) : new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() + days);
+    return formatYmd(d);
+  }
+
+  function findArrivalFormKey(form) {
+    const keys = Object.keys(form || {});
+    const preferred = [
+      'arrivalTime', 'arrivalDate', 'arriveTime', 'receiveTime', 'receivingTime',
+      'eta', 'expectedArrivalTime', 'deliveryTime'
+    ];
+    for (const k of preferred) if (keys.includes(k)) return k;
+    return keys.find(k => /arriv|receive|eta/i.test(k) && !/port|warehouse|city|country/i.test(k)) || '';
+  }
+
+  function setInvoiceArrivalDate(c, dateText) {
+    const item = Array.from(document.querySelectorAll('.el-form-item'))
+      .find(el => (el.innerText || '').includes('到货时间'));
+    const editor = item && item.querySelector('.el-date-editor');
+    const vm = editor && editor.__vue__;
+    if (vm) {
+      vm.$emit('input', dateText);
+      vm.$emit('change', dateText);
+      if (typeof vm.$forceUpdate === 'function') vm.$forceUpdate();
+    }
+    const input = item && item.querySelector('input');
+    if (input) {
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+      setter.call(input, dateText);
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      input.dispatchEvent(new Event('blur', { bubbles: true }));
+    }
+    const key = findArrivalFormKey(c && c.form);
+    if (key) c.form[key] = dateText;
+    return { dateText, key, hasEditor: !!vm, hasInput: !!input };
   }
 
   function findInvoiceComponent() {
@@ -919,6 +968,16 @@
     if (typeof c.$forceUpdate === 'function') c.$forceUpdate();
     await new Promise(r => setTimeout(r, 700));
 
+    const arrivalDate = arrivalDateForMethod(g.method || '');
+    if (arrivalDate) {
+      const arrival = setInvoiceArrivalDate(c, arrivalDate);
+      if (!arrival.key && !arrival.hasEditor && !arrival.hasInput) {
+        stopQueue(q, '找不到「到货时间」字段，无法填入 ' + arrivalDate);
+        return;
+      }
+      await new Promise(r => setTimeout(r, 300));
+    }
+
     const readShown = () => {
       const sels = Array.from(document.querySelectorAll('.el-select')).slice(0, 3);
       return sels.map(s => {
@@ -976,6 +1035,11 @@
     } else {
       finishQueue(q);
     }
+  }
+
+  // 测试钩子：正常使用不暴露；仅当页面显式设置 __LCA_TEST__ 时启用。
+  if (window.__LCA_TEST__) {
+    window.__lcaTest = { pickChannel, matchChannel, arrivalDateForMethod, UK_TRUCK, ARRIVAL_DAYS };
   }
 
   // ---------- 界面 ----------
