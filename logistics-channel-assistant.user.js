@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         物流渠道判断助手
 // @namespace    local.logistics.channel
-// @version      1.6.3
+// @version      1.6.4
 // @homepageURL  https://kuangkuang202522.github.io/logistics-channel-assistant/
 // @updateURL    https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @downloadURL  https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @supportURL   https://github.com/kuangkuang202522/logistics-channel-assistant/issues
-// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单
+// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单；v1.6.4 美国海运到货时间改为按本周统一计算：下周三+20天，其他渠道不变
 // @author       local
 // @match        https://www.mabangerp.com/*
 // @match        https://amz1.mabangerp.com/*
@@ -176,7 +176,7 @@
   const QUEUE_KEY = 'lca_invoice_queue';
   const DRY_KEY = 'lca_dry_run';
   const MANUAL_ONLY_KEY = 'lca_manual_only_once';
-  // 到货时间：以生成当天为起点，按运输方式加天数（铁路按卡航口径）。
+  // 到货时间：美国海运按本周统一计算（下周三+20天）；其他渠道以生成当天为起点，按运输方式加天数（铁路按卡航口径）。
   const ARRIVAL_DAYS = { '海运': 27, '空运': 10, '快递': 7, '卡航': 25, '铁路': 25 };
 
   let ROWS = [];
@@ -613,6 +613,7 @@
         g = {
           key, warehouseId: r.warehouseId || 0, warehouseName: r.warehouseName || '',
           carrier: r.carrier, carrierId, channel: actualChannel, method: r.method || '',
+          country: r.country || '',
           rows: [], ids: [], shippNos: [], invalid: ''
         };
         map.set(key, g);
@@ -805,7 +806,7 @@
         ids: g.ids.slice(), shippNos: g.shippNos.slice(),
         warehouseId: g.warehouseId, warehouseName: g.warehouseName,
         carrier: g.carrier, carrierId: g.carrierId, channel: g.channel,
-        method: g.method || '', status: 'pending'
+        method: g.method || '', country: g.country || '', status: 'pending'
       })),
       current: 0,
       startedAt: Date.now()
@@ -847,11 +848,18 @@
     return date.getFullYear() + '-' + p(date.getMonth() + 1) + '-' + p(date.getDate());
   }
 
-  function arrivalDateForMethod(method, base) {
-    const days = ARRIVAL_DAYS[method];
-    if (typeof days !== 'number') return '';
+  function arrivalDateForMethod(method, base, country) {
     const d = base ? new Date(base) : new Date();
     d.setHours(0, 0, 0, 0);
+    // 美国海运：同一自然周（周一至周日）统一为「下周三 + 20 天」
+    if (String(country || '') === '美国' && method === '海运') {
+      const day = d.getDay(); // 0=周日，1=周一 ...
+      const daysToMonday = day === 0 ? -6 : 1 - day;
+      d.setDate(d.getDate() + daysToMonday + 9 + 20);
+      return formatYmd(d);
+    }
+    const days = ARRIVAL_DAYS[method];
+    if (typeof days !== 'number') return '';
     d.setDate(d.getDate() + days);
     return formatYmd(d);
   }
@@ -982,7 +990,7 @@
     if (typeof c.$forceUpdate === 'function') c.$forceUpdate();
     await new Promise(r => setTimeout(r, 700));
 
-    const arrivalDate = arrivalDateForMethod(g.method || '');
+    const arrivalDate = arrivalDateForMethod(g.method || '', null, g.country || '');
     if (arrivalDate) {
       const arrival = setInvoiceArrivalDate(c, arrivalDate);
       if (!arrival.key && !arrival.hasEditor && !arrival.hasInput) {
