@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         物流渠道判断助手
 // @namespace    local.logistics.channel
-// @version      1.6.2
+// @version      1.6.3
 // @homepageURL  https://kuangkuang202522.github.io/logistics-channel-assistant/
 // @updateURL    https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @downloadURL  https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @supportURL   https://github.com/kuangkuang202522/logistics-channel-assistant/issues
-// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延
+// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单
 // @author       local
 // @match        https://www.mabangerp.com/*
 // @match        https://amz1.mabangerp.com/*
@@ -175,6 +175,7 @@
   };
   const QUEUE_KEY = 'lca_invoice_queue';
   const DRY_KEY = 'lca_dry_run';
+  const MANUAL_ONLY_KEY = 'lca_manual_only_once';
   // 到货时间：以生成当天为起点，按运输方式加天数（铁路按卡航口径）。
   const ARRIVAL_DAYS = { '海运': 27, '空运': 10, '快递': 7, '卡航': 25, '铁路': 25 };
 
@@ -655,6 +656,7 @@
   }
 
   let noticeTimer = null;
+  let autoGenRunToken = 0;
 
   function clearFixedNotice() {
     if (noticeTimer) { clearTimeout(noticeTimer); noticeTimer = null; }
@@ -795,6 +797,8 @@
 
   async function startInvoiceQueue(groups) {
     clearFixedNotice();
+    const runToken = ++autoGenRunToken;
+    sessionStorage.removeItem(MANUAL_ONLY_KEY);
     const q = {
       sourceUrl: location.href,
       groups: groups.map(g => ({
@@ -808,7 +812,9 @@
     };
     writeQueue(q);
     const first = q.groups[0];
-    if (!(await selectShipmentRows(first))) {
+    const selected = await selectShipmentRows(first);
+    if (runToken !== autoGenRunToken) return;
+    if (!selected) {
       sessionStorage.removeItem(QUEUE_KEY);
       stopQueue(null, '没有在 VXE 表格中定位到这一组的父货件行');
       return;
@@ -820,6 +826,7 @@
       stopQueue(null, '找不到「批量生成发货单」按钮');
       return;
     }
+    if (runToken !== autoGenRunToken) return;
     showFixedNotice(`已勾选第 1/${q.groups.length} 组，正在打开生成发货单页面…`, false);
     btn.click();
     setTimeout(clearFixedNotice, 3000);
@@ -899,6 +906,11 @@
   }
 
   async function startInvoiceBootstrap() {
+    if (sessionStorage.getItem(MANUAL_ONLY_KEY) === '1') {
+      sessionStorage.removeItem(QUEUE_KEY);
+      showFixedNotice('本次只识别不生成：已跳过自动填写/提交，请手动选择发货信息。', false);
+      return;
+    }
     const q = readQueue();
     if (!q) return;
     if (q.current >= q.groups.length) {
@@ -1174,6 +1186,7 @@
             <label>加拿大货代 <select id="lca-ca"><option>铭运</option><option>瑞易达</option></select></label>
             <button id="lca-read" class="lca-primary" type="button">快速读取（约0.5秒）</button>
             <button id="lca-copy" class="lca-secondary" type="button">复制结果</button>
+            <button id="lca-manual-only" class="lca-secondary" type="button" title="只重新识别当前页，不自动生成；同时取消正在等待的自动生成队列，方便手工选渠道后手动生成">本次只识别不生成</button>
           </div>
           <div class="lca-hint">打开面板会自动快速读取当前页（约0.5秒）。如果提示识别不全，再点一次同一按钮做全量识别。美国海运：优先按马帮批次号、其次按「货件名称」，5票一组；都没有就按连续5票归组。天盛先占美东、再美西、最后美中（默认 3 票），其余给本周另一家。结果表里每一票的货代都能单独改，改完立即生效；改组设置/配额会重置本组手工货代。美国空运默认天盛，可在这里选瑞易达，也可逐票改。其他国家按上面选定的货代自动带出渠道。</div>
           <div id="lca-status" class="lca-hint"></div>
@@ -1441,6 +1454,16 @@
     }
   }
 
+  function enterManualOnlyMode() {
+    autoGenRunToken += 1;
+    sessionStorage.removeItem(QUEUE_KEY);
+    sessionStorage.setItem(MANUAL_ONLY_KEY, '1');
+    clearFixedNotice();
+    showFixedNotice('本次只识别不生成：已取消自动生成队列，正在重新识别当前页；可手动进入发货单页面自行选择。', false);
+    setStatus('本次只识别不生成：自动生成已取消，仅重新识别当前页。');
+    loadFromPage();
+  }
+
   function togglePanel(force) {
     const open = typeof force === 'boolean' ? force : !panel.classList.contains('open');
     panel.classList.toggle('open', open);
@@ -1454,6 +1477,9 @@
   btn.addEventListener('click', () => togglePanel());
   $('#lca-min').addEventListener('click', () => togglePanel(false));
   $('#lca-close').addEventListener('click', () => togglePanel(false));
+  const manualOnlyBtn = $('#lca-manual-only');
+  if (manualOnlyBtn) manualOnlyBtn.addEventListener('click', enterManualOnlyMode);
+
   if (readBtn) {
     readBtn.addEventListener('click', () => {
       if (quickIncomplete) {

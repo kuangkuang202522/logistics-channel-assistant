@@ -2,17 +2,16 @@
 
 马帮 / Teambition 页面悬浮物流渠道判断助手。
 
-当前版本：**v1.6.2**（GitHub 自动更新源）
+当前版本：**v1.6.3**（GitHub 自动更新源）
 
-## v1.6.2 更新
+## v1.6.3 更新
 
-- **6 号德国站卡航恢复包税渠道**：
-  - 铭运 → `欧洲卡航-包税`
-  - 瑞易达 → `中欧卡航包税`
-  - 不再被别名表强制改成 `欧洲卡航-递延（不包税）`
-- 其他德国/英国卡航仍走递延（不包税）
-- 保留 v1.6.1 天盛海运特例仓规则：`IM11 / IAZ1 / IWA6 / LIT3 / IMO1 / ITX3 / ICA3` 一律走 `海运盛森提`
-- 保留 v1.6.0 英国卡航VAT、到货时间自动填写及之前全部分组功能
+- **新增「本次只识别不生成」按钮**：
+  - 点击后重新识别当前页，但不会自动生成发货单
+  - 同时取消当前自动生成队列/自动提交（清空 `lca_invoice_queue` 并进入本次手动模式）
+  - 可安全进入发货单页面手工选择仓库、货代和渠道后手动生成
+- 保留 v1.6.2 6 号德国站卡航包税渠道：铭运 `欧洲卡航-包税`、瑞易达 `中欧卡航包税`
+- 保留 v1.6.1 天盛海运特例仓规则与之前全部功能
 
 ## 安装 / 更新
 
@@ -21,7 +20,7 @@
 1. 打开 Tampermonkey 管理面板；
 2. 找到「物流渠道判断助手」；
 3. 点「检查更新」，或等待自动更新；
-4. 确认版本变为 `1.6.2` 后刷新马帮 FBA 货件页。
+4. 确认版本变为 `1.6.3` 后刷新马帮 FBA 货件页。
 
 新安装：
 
@@ -36,7 +35,7 @@ https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/m
 脚本头部包含：
 
 ```js
-// @version      1.6.2
+// @version      1.6.3
 // @updateURL    https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @downloadURL  https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 ```
@@ -55,7 +54,7 @@ Tampermonkey 会定期读取 `@updateURL`，发现远端 `@version` 比本地高
 ## 维护流程
 
 1. 修改 `logistics-channel-assistant.user.js`；
-2. 把顶部 `@version` 往上加（例如 `1.6.3`）；
+2. 把顶部 `@version` 往上加（例如 `1.6.4`）；
 3. 提交并推送脚本到 `main` 分支；
 4. GitHub Pages / raw 地址会自动指向新版本；
 5. 已安装用户下次「检查更新」即可升级。

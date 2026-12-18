@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>物流渠道判断助手 v1.6.2</title>
+  <title>物流渠道判断助手 v1.6.3</title>
   <style>
     :root { color-scheme: light; }
     body {
@@ -59,19 +59,20 @@
 <body>
   <div class="wrap">
     <div class="card">
-      <div class="badge">v1.6.2 · GitHub 自动更新</div>
+      <div class="badge">v1.6.3 · GitHub 自动更新</div>
       <h1>物流渠道判断助手</h1>
       <div class="sub">马帮 / Teambition 页面悬浮物流渠道判断，支持美国 5 票分组、逐票改货代、按货代分组展示，并自动填写到货时间。</div>
 
-      <h2>v1.6.2 更新</h2>
+      <h2>v1.6.3 更新</h2>
       <ul>
-        <li><b>6 号德国站卡航恢复包税渠道</b>：铭运选择 <code>欧洲卡航-包税</code>，瑞易达选择 <code>中欧卡航包税</code>，不再被别名强制改成递延</li>
-        <li>其他德国/英国卡航仍走递延（不包税）</li>
-        <li>保留 v1.6.1 天盛海运特例仓规则：IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提</li>
-        <li>保留 v1.6.0 英国卡航VAT、到货时间自动填写及之前全部分组功能</li>
+        <li><b>新增「本次只识别不生成」按钮</b>：重新识别当前页，但不会自动生成发货单</li>
+        <li>点击后同步取消当前自动生成队列/自动提交，方便手工进入发货单页面自行选择仓库、货代和渠道</li>
+        <li>手动生成期间脚本不会再强行自动提交</li>
+        <li>保留 v1.6.2 6 号德国站卡航包税渠道：铭运 <code>欧洲卡航-包税</code>、瑞易达 <code>中欧卡航包税</code></li>
+        <li>保留 v1.6.1 天盛海运特例仓规则与之前全部功能</li>
       </ul>
 
-      <a class="btn" href="https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js">安装 / 更新 v1.6.2</a>
+      <a class="btn" href="https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js">安装 / 更新 v1.6.3</a>
       <div class="note">
         已安装旧版本的用户：打开 Tampermonkey 管理面板，对「物流渠道判断助手」点「检查更新」即可，无需重新安装。<br>
         新用户：先安装 Tampermonkey，再点上面的按钮。
