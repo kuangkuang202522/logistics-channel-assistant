@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         物流渠道判断助手
 // @namespace    local.logistics.channel
-// @version      1.6.4
+// @version      1.6.5
 // @homepageURL  https://kuangkuang202522.github.io/logistics-channel-assistant/
 // @updateURL    https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @downloadURL  https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @supportURL   https://github.com/kuangkuang202522/logistics-channel-assistant/issues
-// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单；v1.6.4 美国海运到货时间改为按本周统一计算：下周三+20天，其他渠道不变
+// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单；v1.6.4 美国海运到货时间改为按本周统一计算：下周三+20天，其他渠道不变；v1.6.5 英国空运、德国空运优先走瑞易达：英国空运VAT-CN / 欧洲空运VAT-CN
 // @author       local
 // @match        https://www.mabangerp.com/*
 // @match        https://amz1.mabangerp.com/*
@@ -100,10 +100,10 @@
     '瑞易达': { 加东: '加拿大海运', 加西: '加拿大海运', 其余: '加拿大海运' }
   };
   const CA_AIR = { '瑞易达': '加拿大空运-CN', '铭运': '加拿大空运' };
-  const DE_AIR = { '铭运': '欧洲空派包税B价-大陆飞', '瑞易达': '欧洲空运CN' };
+  const DE_AIR = { '铭运': '欧洲空派包税B价-大陆飞', '瑞易达': '欧洲空运VAT-CN' };
   const DE_TRUCK = { '铭运': '欧洲卡航-递延（不包税）', '瑞易达': '欧洲卡航-递延（不包税）' };
   const DE_TRUCK_TAX = { '铭运': '欧洲卡航-包税', '瑞易达': '中欧卡航包税' };
-  const UK_AIR = { '瑞易达': '英国空运-CN', '铭运': '英国空派-递延不包税' };
+  const UK_AIR = { '瑞易达': '英国空运VAT-CN', '铭运': '英国空派-递延不包税' };
   const UK_TRUCK = { '瑞易达': '英国卡航VAT', '铭运': '英国卡航-递延（不包税）' };
   // 瑞易达卡航：非德国、非英国（法国/意大利/西班牙/荷兰/波兰）走中欧丝路
   const EU_TRUCK = { '瑞易达': '中欧丝路' };
@@ -138,7 +138,7 @@
     ],
     '瑞易达': [
       '快递物流', '空运物流', '卡航物流', '海运物流', '铁路物流', '美森限时达', '美森卡派',
-      '英国空运VAT-CN', '美国空运-CN', '加拿大快递', '加拿大空运-CN', '欧洲空运-CN',
+      '英国空运VAT-CN', '欧洲空运VAT-CN', '美国空运-CN', '加拿大快递', '加拿大空运-CN', '欧洲空运-CN',
       'UPS-WE包税', 'UPS-WE特快包税', '大陆UPS红单', '英国空运-CN', '中欧卡航包税',
       '英国卡航VAT', '英国铁路普快VAT', '英国铁路特快VAT', '加拿大限时达',
       '加拿大美森海卡', '中欧班列普快', '中欧丝路', '欧洲卡航-递延（不包税）', '英国卡航-递延（不包税）'
@@ -1605,8 +1605,8 @@
         // IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 是盛森提特例仓：海运即使超过天盛配额也强制归天盛。
         if (r.method === '海运' && isTsSpecialWarehouse(r.wh)) r.carrier = '天盛';
       } else if (r.country === '加拿大') r.carrier = opts.caCarrier;
-      else if (r.country === '英国') r.carrier = opts.ukCarrier;
-      else if (r.country === '德国') r.carrier = opts.deCarrier;
+      else if (r.country === '英国') r.carrier = (r.method === '空运') ? '瑞易达' : opts.ukCarrier;
+      else if (r.country === '德国') r.carrier = (r.method === '空运') ? '瑞易达' : opts.deCarrier;
       else if (['法国', '意大利', '西班牙', '荷兰', '波兰'].indexOf(r.country) >= 0) r.carrier = '瑞易达';
       else r.carrier = '待定';
 
