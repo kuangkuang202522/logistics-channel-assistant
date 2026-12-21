@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         物流渠道判断助手
 // @namespace    local.logistics.channel
-// @version      1.6.9
+// @version      1.6.10
 // @homepageURL  https://kuangkuang202522.github.io/logistics-channel-assistant/
 // @updateURL    https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @downloadURL  https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @supportURL   https://github.com/kuangkuang202522/logistics-channel-assistant/issues
-// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单；v1.6.4 美国海运到货时间改为按本周统一计算：下周三+20天，其他渠道不变；v1.6.5 英国空运、德国空运优先走瑞易达：英国空运VAT-CN / 欧洲空运VAT-CN；v1.6.6 面板底部新增「整页货件信息检查」：提取当前页全部货件，逐票检查 Reference ID 不能为空、发货单号（SP…）不能为空、最右侧状态显示 SHIPPED 已发货，异常标红并可复制结果；v1.6.7 整页检查：IN_TRANSIT 已发货也算正常；汇总右侧附异常货件号+创建人；默认只显示异常行（无异常则留空），可点按钮切换显示全部；v1.6.8 面板顶部改为三个切换页签「自动生成发货单 / 识别跑发票信息 / 发货单生成设置」，新增「发货单生成设置」：识别分组设置与每个国家/分区/运输方式/货代的默认渠道都可自主修改，自动保存到本机，下次打开继续生效；v1.6.9 简化「自动生成发货单」：下方分组明细表默认收起，只保留一行生成栏（确认并自动生成全部 + 查看分组明细），避免与上方渠道判断结果重复；分组明细仍可展开改渠道/单组生成
+// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单；v1.6.4 美国海运到货时间改为按本周统一计算：下周三+20天，其他渠道不变；v1.6.5 英国空运、德国空运优先走瑞易达：英国空运VAT-CN / 欧洲空运VAT-CN；v1.6.6 面板底部新增「整页货件信息检查」：提取当前页全部货件，逐票检查 Reference ID 不能为空、发货单号（SP…）不能为空、最右侧状态显示 SHIPPED 已发货，异常标红并可复制结果；v1.6.7 整页检查：IN_TRANSIT 已发货也算正常；汇总右侧附异常货件号+创建人；默认只显示异常行（无异常则留空），可点按钮切换显示全部；v1.6.8 面板顶部改为三个切换页签「自动生成发货单 / 识别跑发票信息 / 发货单生成设置」，新增「发货单生成设置」：识别分组设置与每个国家/分区/运输方式/货代的默认渠道都可自主修改，自动保存到本机，下次打开继续生效；v1.6.9 简化「自动生成发货单」：下方分组明细表默认收起，只保留一行生成栏（确认并自动生成全部 + 查看分组明细），避免与上方渠道判断结果重复；分组明细仍可展开改渠道/单组生成；v1.6.10 「识别与分组设置」移回「自动生成发货单」页签顶部；页签做区分：「自动生成发货单」带主功能标识，「发货单生成设置」改为右侧齿轮自定义设置样式
 // @author       local
 // @match        https://www.mabangerp.com/*
 // @match        https://amz1.mabangerp.com/*
@@ -1246,11 +1246,19 @@
       #lca-audit td.audit-ok{color:#15803d;font-weight:700}
       #lca-audit td.audit-flag{color:#b91c1c;font-weight:700;white-space:nowrap}
       #lca-audit .audit-sp{font-family:ui-monospace,Consolas,monospace;font-weight:700;color:#0369a1;white-space:nowrap}
-      .lca-tabs{display:flex;gap:8px;padding:10px 14px 9px;background:#fff;border-bottom:1px solid #e5e7eb;flex-wrap:wrap}
+      .lca-tabs{display:flex;gap:8px;padding:10px 14px 9px;background:#fff;border-bottom:1px solid #e5e7eb;flex-wrap:wrap;align-items:center}
       .lca-tab{border:1px solid #dbe0e7;background:#fff;color:#475569;border-radius:999px;padding:7px 16px;
-        font:700 13.5px/1.2 -apple-system,"Microsoft YaHei",sans-serif;cursor:pointer;white-space:nowrap}
+        font:700 13.5px/1.2 -apple-system,"Microsoft YaHei",sans-serif;cursor:pointer;white-space:nowrap;
+        display:inline-flex;align-items:center;gap:6px}
       .lca-tab:hover{background:#f1f5f9}
-      .lca-tab.active{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.25)}
+      .lca-tab-main{border-color:#93c5fd;background:#eff6ff;color:#1d4ed8}
+      .lca-tab-main .tab-tag{background:#1d4ed8;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:2px 6px;line-height:1.1}
+      .lca-tab-main.active{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+      .lca-tab-main.active .tab-tag{background:#fff;color:#1d4ed8}
+      .lca-tab-invoice.active{background:#0f766e;border-color:#0f766e;color:#fff;box-shadow:0 4px 12px rgba(15,118,110,.25)}
+      .lca-tab-settings{margin-left:auto;border-style:dashed;border-color:#94a3b8;background:#f8fafc;color:#475569}
+      .lca-tab-settings .tab-ico{font-size:14px;line-height:1}
+      .lca-tab-settings.active{background:#334155;border-color:#334155;border-style:solid;color:#fff;box-shadow:0 4px 12px rgba(51,65,85,.25)}
       .lca-tab-pane{display:none;padding:10px 14px 2px}
       .lca-tab-pane.active{display:block}
       .lca-card-title{font-size:14px;font-weight:700;color:#0f172a;margin-bottom:6px}
@@ -1274,40 +1282,13 @@
         </div>
       </div>
       <div class="lca-tabs">
-        <button class="lca-tab active" data-lca-tab="generate" type="button">自动生成发货单</button>
-        <button class="lca-tab" data-lca-tab="invoice" type="button">识别跑发票信息</button>
-        <button class="lca-tab" data-lca-tab="settings" type="button">发货单生成设置</button>
+        <button class="lca-tab lca-tab-main active" data-lca-tab="generate" type="button"><span>自动生成发货单</span><span class="tab-tag">主功能</span></button>
+        <button class="lca-tab lca-tab-invoice" data-lca-tab="invoice" type="button">识别跑发票信息</button>
+        <button class="lca-tab lca-tab-settings" data-lca-tab="settings" type="button"><span class="tab-ico">⚙</span>发货单生成设置</button>
       </div>
       <div class="lca-body">
         <div class="lca-tab-pane active" id="lca-tab-generate">
           <div class="lca-card">
-            <div class="lca-row">
-              <button id="lca-read" class="lca-primary" type="button">快速读取（约0.5秒）</button>
-              <button id="lca-copy" class="lca-secondary" type="button">复制结果</button>
-              <button id="lca-manual-only" class="lca-secondary" type="button" title="只重新识别当前页，不自动生成；同时取消正在等待的自动生成队列，方便手工选渠道后手动生成">本次只识别不生成</button>
-            </div>
-            <div id="lca-status" class="lca-hint"></div>
-            <div class="lca-hint">打开面板会自动快速读取当前页（约0.5秒）；如果提示识别不全，再点一次同一按钮做全量识别。识别方式、分组、货代和默认渠道都在「发货单生成设置」里修改，改一次长期生效。</div>
-          </div>
-          <div class="lca-card" id="lca-result"><div class="lca-hint">结果会显示在这里。</div></div>
-          <div class="lca-card" id="lca-gen"><div class="lca-hint">生成发货单：先判断渠道，再按「仓库 + 货代 + 渠道」自动勾选并生成。</div></div>
-        </div>
-        <div class="lca-tab-pane" id="lca-tab-invoice">
-          <div class="lca-card" id="lca-audit">
-            <div class="audit-head">
-              <span class="audit-title">识别跑发票信息（整页货件检查）</span>
-              <button id="lca-audit-read" class="lca-primary" type="button">提取整页货件信息</button>
-              <button id="lca-audit-copy" class="lca-secondary" type="button">复制检查结果</button>
-              <button id="lca-audit-toggle" class="lca-secondary" type="button">显示全部</button>
-            </div>
-            <div class="lca-hint">提取当前页全部货件（不展开也能读到），逐票检查：① Reference ID 不能为空；② 发货单号（SP…）不能为空；③ 最右侧状态必须显示「已发货」（SHIPPED 已发货 / IN_TRANSIT 已发货 都算正常）。默认只显示异常行，可点「显示全部」查看全部；可复制结果。</div>
-            <div id="lca-audit-summary"></div>
-            <div id="lca-audit-result"><div class="lca-hint">点击「提取整页货件信息」开始检查。</div></div>
-          </div>
-        </div>
-        <div class="lca-tab-pane" id="lca-tab-settings">
-          <div class="lca-card">
-            <div class="lca-card-title">识别与分组设置</div>
             <div class="lca-row" style="margin-top:0">
               <label>运输方式
                 <select id="lca-method">
@@ -1335,12 +1316,33 @@
               <label>德国货代 <select id="lca-de"><option>铭运</option><option>瑞易达</option></select></label>
               <label>英国货代 <select id="lca-uk"><option>瑞易达</option><option>铭运</option></select></label>
               <label>加拿大货代 <select id="lca-ca"><option>铭运</option><option>瑞易达</option></select></label>
+              <button id="lca-read" class="lca-primary" type="button">快速读取（约0.5秒）</button>
+              <button id="lca-copy" class="lca-secondary" type="button">复制结果</button>
+              <button id="lca-manual-only" class="lca-secondary" type="button" title="只重新识别当前页，不自动生成；同时取消正在等待的自动生成队列，方便手工选渠道后手动生成">本次只识别不生成</button>
             </div>
-            <div class="lca-hint">美国海运：优先按马帮批次号、其次按「货件名称」，5票一组；都没有就按连续5票归组。天盛先占美东、再美西、最后美中（默认 3 票），其余给本周另一家。结果表里每一票的货代都能单独改，改完立即生效；改组设置/配额会重置本组手工货代。美国空运默认天盛，可在这里选瑞易达，也可逐票改。其他国家按上面选定的货代自动带出渠道。</div>
+            <div class="lca-hint">打开面板会自动快速读取当前页（约0.5秒）。如果提示识别不全，再点一次同一按钮做全量识别。美国海运：优先按马帮批次号、其次按「货件名称」，5票一组；都没有就按连续5票归组。天盛先占美东、再美西、最后美中（默认 3 票），其余给本周另一家。结果表里每一票的货代都能单独改，改完立即生效；改组设置/配额会重置本组手工货代。美国空运默认天盛，可在这里选瑞易达，也可逐票改。其他国家按上面选定的货代自动带出渠道。默认渠道规则在「⚙ 发货单生成设置」里修改，改一次长期生效。</div>
+            <div id="lca-status" class="lca-hint"></div>
           </div>
+          <div class="lca-card" id="lca-result"><div class="lca-hint">结果会显示在这里。</div></div>
+          <div class="lca-card" id="lca-gen"><div class="lca-hint">生成发货单：先判断渠道，再按「仓库 + 货代 + 渠道」自动勾选并生成。</div></div>
+        </div>
+        <div class="lca-tab-pane" id="lca-tab-invoice">
+          <div class="lca-card" id="lca-audit">
+            <div class="audit-head">
+              <span class="audit-title">识别跑发票信息（整页货件检查）</span>
+              <button id="lca-audit-read" class="lca-primary" type="button">提取整页货件信息</button>
+              <button id="lca-audit-copy" class="lca-secondary" type="button">复制检查结果</button>
+              <button id="lca-audit-toggle" class="lca-secondary" type="button">显示全部</button>
+            </div>
+            <div class="lca-hint">提取当前页全部货件（不展开也能读到），逐票检查：① Reference ID 不能为空；② 发货单号（SP…）不能为空；③ 最右侧状态必须显示「已发货」（SHIPPED 已发货 / IN_TRANSIT 已发货 都算正常）。默认只显示异常行，可点「显示全部」查看全部；可复制结果。</div>
+            <div id="lca-audit-summary"></div>
+            <div id="lca-audit-result"><div class="lca-hint">点击「提取整页货件信息」开始检查。</div></div>
+          </div>
+        </div>
+        <div class="lca-tab-pane" id="lca-tab-settings">
           <div class="lca-card">
             <div class="rules-head">
-              <span class="lca-card-title" style="margin-bottom:0">默认渠道设置（生成时默认选择的渠道）</span>
+              <span class="lca-card-title" style="margin-bottom:0">⚙ 自定义设置 · 默认渠道（生成时默认选择的渠道）</span>
               <button id="lca-rules-reset" class="lca-secondary" type="button">恢复默认渠道</button>
               <span id="lca-rules-status" class="lca-hint"></span>
             </div>

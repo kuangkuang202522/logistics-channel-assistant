@@ -2,16 +2,19 @@
 
 马帮 / Teambition 页面悬浮物流渠道判断助手。
 
-当前版本：**v1.6.9**（GitHub 自动更新源）
+当前版本：**v1.6.10**（GitHub 自动更新源）
 
-## v1.6.9 更新
+## v1.6.10 更新
 
-- 简化「自动生成发货单」页签：
-  - 下方分组明细表默认收起，避免与上方渠道判断结果重复、面板不再一大长串
-  - 保留一行生成栏：`确认并自动生成全部（N 组）`、`查看分组明细` 和分组摘要（按货代显示组数）
-  - 点「查看分组明细」仍可展开原分组表，按组修改物流渠道、单组生成
-  - 每次重新识别后，分组明细自动恢复为收起状态
-- 保留 v1.6.8 三个页签、默认渠道设置及之前全部功能
+- 「识别与分组设置」移回「自动生成发货单」页签顶部：
+  - 运输方式、美国按 5 个货件一组、天盛票数/组、本周另一家、美国空运货型 / 货代、德国 / 英国 / 加拿大货代回到主功能页签
+  - 修改后仍自动保存
+- 页签做区分标识：
+  - 第一个「自动生成发货单」带 `主功能` 标签、主色高亮，明确是主要功能
+  - 第二个「识别跑发票信息」选中为独立青色
+  - 第三个「⚙ 发货单生成设置」移到页签栏右侧，齿轮图标 + 虚线边框，选中为深灰色，明确是自定义设置类
+- 「发货单生成设置」页签只保留「⚙ 自定义设置 · 默认渠道（生成时默认选择的渠道）」
+- 保留 v1.6.9 生成栏默认收起及之前全部功能
 
 ## 安装 / 更新
 
@@ -20,7 +23,7 @@
 1. 打开 Tampermonkey 管理面板；
 2. 找到「物流渠道判断助手」；
 3. 点「检查更新」，或等待自动更新；
-4. 确认版本变为 `1.6.9` 后刷新马帮 FBA 货件页。
+4. 确认版本变为 `1.6.10` 后刷新马帮 FBA 货件页。
 
 新安装：
 
@@ -35,7 +38,7 @@ https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/m
 脚本头部包含：
 
 ```js
-// @version      1.6.9
+// @version      1.6.10
 // @updateURL    https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @downloadURL  https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 ```

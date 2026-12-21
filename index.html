@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>物流渠道判断助手 v1.6.9</title>
+  <title>物流渠道判断助手 v1.6.10</title>
   <style>
     :root { color-scheme: light; }
     body {
@@ -60,27 +60,34 @@
 <body>
   <div class="wrap">
     <div class="card">
-      <div class="badge">v1.6.9 · GitHub 自动更新</div>
+      <div class="badge">v1.6.10 · GitHub 自动更新</div>
       <h1>物流渠道判断助手</h1>
       <div class="sub">马帮 / Teambition 页面悬浮物流渠道判断，支持美国 5 票分组、逐票改货代、按货代分组展示，并自动填写到货时间。</div>
 
-      <h2>v1.6.9 更新</h2>
+      <h2>v1.6.10 更新</h2>
       <ul>
-        <li>简化「自动生成发货单」页签：
+        <li>「识别与分组设置」移回「自动生成发货单」页签顶部：
         <ul>
-        <li>下方分组明细表默认收起，避免与上方渠道判断结果重复、面板不再一大长串
+        <li>运输方式、美国按 5 个货件一组、天盛票数/组、本周另一家、美国空运货型 / 货代、德国 / 英国 / 加拿大货代回到主功能页签
         </li>
-        <li>保留一行生成栏：<code>确认并自动生成全部（N 组）</code>、<code>查看分组明细</code> 和分组摘要（按货代显示组数）
-        </li>
-        <li>点「查看分组明细」仍可展开原分组表，按组修改物流渠道、单组生成
-        </li>
-        <li>每次重新识别后，分组明细自动恢复为收起状态
+        <li>修改后仍自动保存
         </li></ul>
         </li>
-        <li>保留 v1.6.8 三个页签、默认渠道设置及之前全部功能
+        <li>页签做区分标识：
+        <ul>
+        <li>第一个「自动生成发货单」带 <code>主功能</code> 标签、主色高亮，明确是主要功能
+        </li>
+        <li>第二个「识别跑发票信息」选中为独立青色
+        </li>
+        <li>第三个「⚙ 发货单生成设置」移到页签栏右侧，齿轮图标 + 虚线边框，选中为深灰色，明确是自定义设置类
+        </li></ul>
+        </li>
+        <li>「发货单生成设置」页签只保留「⚙ 自定义设置 · 默认渠道（生成时默认选择的渠道）」
+        </li>
+        <li>保留 v1.6.9 生成栏默认收起及之前全部功能
         </li></ul>
 
-      <a class="btn" href="https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js">安装 / 更新 v1.6.9</a>
+      <a class="btn" href="https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js">安装 / 更新 v1.6.10</a>
       <div class="note">
         已安装旧版本的用户：打开 Tampermonkey 管理面板，对「物流渠道判断助手」点「检查更新」即可，无需重新安装。<br>
         新用户：先安装 Tampermonkey，再点上面的按钮。
