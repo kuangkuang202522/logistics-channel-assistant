@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>物流渠道判断助手 v1.6.8</title>
+  <title>物流渠道判断助手 v1.6.9</title>
   <style>
     :root { color-scheme: light; }
     body {
@@ -60,52 +60,27 @@
 <body>
   <div class="wrap">
     <div class="card">
-      <div class="badge">v1.6.8 · GitHub 自动更新</div>
+      <div class="badge">v1.6.9 · GitHub 自动更新</div>
       <h1>物流渠道判断助手</h1>
       <div class="sub">马帮 / Teambition 页面悬浮物流渠道判断，支持美国 5 票分组、逐票改货代、按货代分组展示，并自动填写到货时间。</div>
 
-      <h2>v1.6.8 更新</h2>
+      <h2>v1.6.9 更新</h2>
       <ul>
-        <li><b>v1.6.8 面板顶部改为三个切换页签</b>：
+        <li>简化「自动生成发货单」页签：
         <ul>
-        <li>【自动生成发货单】：渠道判断结果、自动生成发货单列表和读取 / 复制按钮
+        <li>下方分组明细表默认收起，避免与上方渠道判断结果重复、面板不再一大长串
         </li>
-        <li>【识别跑发票信息】：整页货件信息检查（Reference ID / 发货单号 / 已发货状态）
+        <li>保留一行生成栏：<code>确认并自动生成全部（N 组）</code>、<code>查看分组明细</code> 和分组摘要（按货代显示组数）
         </li>
-        <li>【发货单生成设置】：识别与分组设置 + 默认渠道设置
+        <li>点「查看分组明细」仍可展开原分组表，按组修改物流渠道、单组生成
+        </li>
+        <li>每次重新识别后，分组明细自动恢复为收起状态
         </li></ul>
         </li>
-        <li><b>新增「默认渠道设置」（32 条规则，修改后自动保存，下次打开继续生效）</b>：
-        <ul>
-        <li>支持美国海运各分区、美国空运普货 / 药贴、加拿大海运 / 卡航 / 空运、德国空运 / 卡航、6 号德国站包税卡航、英国空运 / 卡航、欧洲其他国家卡航、快递
-        </li>
-        <li>可按货代分别设置生成发货单时默认选择的渠道；下拉可选马帮渠道名，也可手动输入临时渠道名
-        </li>
-        <li>识别与分组设置（运输方式、5 票分组、天盛票数、本周另一家、空运货型 / 货代、德国 / 英国 / 加拿大货代）同样自动保存
-        </li>
-        <li>提供「恢复默认渠道」按钮
-        </li></ul>
-        </li>
-        <li><b>v1.6.7 整页货件信息检查优化</b>：
-        <ul>
-        <li><code>IN_TRANSIT 已发货</code> 与 <code>SHIPPED 已发货</code> 都算正常
-        </li>
-        <li>汇总右侧附异常货件号和创建人
-        </li>
-        <li>默认识别后只显示异常行（无异常则留空），可点「显示全部」切换
-        </li></ul>
-        </li>
-        <li><b>v1.6.6 新增「整页货件信息检查」</b>：
-        <ul>
-        <li>提取当前页全部货件，逐票检查 Reference ID 不能为空、发货单号（SP…）不能为空、最右侧状态显示已发货
-        </li>
-        <li>异常行标红，支持复制检查结果
-        </li></ul>
-        </li>
-        <li>保留 v1.6.5 及之前全部规则（英国 / 德国空运优先瑞易达、天盛海运特例仓盛森提、6 号德国站包税卡航、美国海运到货时间按周统一、本次只识别不生成等）
+        <li>保留 v1.6.8 三个页签、默认渠道设置及之前全部功能
         </li></ul>
 
-      <a class="btn" href="https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js">安装 / 更新 v1.6.8</a>
+      <a class="btn" href="https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js">安装 / 更新 v1.6.9</a>
       <div class="note">
         已安装旧版本的用户：打开 Tampermonkey 管理面板，对「物流渠道判断助手」点「检查更新」即可，无需重新安装。<br>
         新用户：先安装 Tampermonkey，再点上面的按钮。
