@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         物流渠道判断助手
 // @namespace    local.logistics.channel
-// @version      1.6.10
+// @version      1.6.11
 // @homepageURL  https://kuangkuang202522.github.io/logistics-channel-assistant/
 // @updateURL    https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @downloadURL  https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @supportURL   https://github.com/kuangkuang202522/logistics-channel-assistant/issues
-// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单；v1.6.4 美国海运到货时间改为按本周统一计算：下周三+20天，其他渠道不变；v1.6.5 英国空运、德国空运优先走瑞易达：英国空运VAT-CN / 欧洲空运VAT-CN；v1.6.6 面板底部新增「整页货件信息检查」：提取当前页全部货件，逐票检查 Reference ID 不能为空、发货单号（SP…）不能为空、最右侧状态显示 SHIPPED 已发货，异常标红并可复制结果；v1.6.7 整页检查：IN_TRANSIT 已发货也算正常；汇总右侧附异常货件号+创建人；默认只显示异常行（无异常则留空），可点按钮切换显示全部；v1.6.8 面板顶部改为三个切换页签「自动生成发货单 / 识别跑发票信息 / 发货单生成设置」，新增「发货单生成设置」：识别分组设置与每个国家/分区/运输方式/货代的默认渠道都可自主修改，自动保存到本机，下次打开继续生效；v1.6.9 简化「自动生成发货单」：下方分组明细表默认收起，只保留一行生成栏（确认并自动生成全部 + 查看分组明细），避免与上方渠道判断结果重复；分组明细仍可展开改渠道/单组生成；v1.6.10 「识别与分组设置」移回「自动生成发货单」页签顶部；页签做区分：「自动生成发货单」带主功能标识，「发货单生成设置」改为右侧齿轮自定义设置样式
+// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单；v1.6.4 美国海运到货时间改为按本周统一计算：下周三+20天，其他渠道不变；v1.6.5 英国空运、德国空运优先走瑞易达：英国空运VAT-CN / 欧洲空运VAT-CN；v1.6.6 面板底部新增「整页货件信息检查」：提取当前页全部货件，逐票检查 Reference ID 不能为空、发货单号（SP…）不能为空、最右侧状态显示 SHIPPED 已发货，异常标红并可复制结果；v1.6.7 整页检查：IN_TRANSIT 已发货也算正常；汇总右侧附异常货件号+创建人；默认只显示异常行（无异常则留空），可点按钮切换显示全部；v1.6.8 面板顶部改为三个切换页签「自动生成发货单 / 识别跑发票信息 / 发货单生成设置」，新增「发货单生成设置」：识别分组设置与每个国家/分区/运输方式/货代的默认渠道都可自主修改，自动保存到本机，下次打开继续生效；v1.6.9 简化「自动生成发货单」：下方分组明细表默认收起，只保留一行生成栏（确认并自动生成全部 + 查看分组明细），避免与上方渠道判断结果重复；分组明细仍可展开改渠道/单组生成；v1.6.10 「识别与分组设置」移回「自动生成发货单」页签顶部；页签做区分：「自动生成发货单」带主功能标识，「发货单生成设置」改为右侧齿轮自定义设置样式；v1.6.11 铭运卡航渠道统一选择「欧洲卡航-卡派递延（不包税）」（德国/6号德国站/英国/欧洲其他国家），旧版保存的未改动默认值自动跟随新默认
 // @author       local
 // @match        https://www.mabangerp.com/*
 // @match        https://amz1.mabangerp.com/*
@@ -101,12 +101,13 @@
   };
   const CA_AIR = { '瑞易达': '加拿大空运-CN', '铭运': '加拿大空运' };
   const DE_AIR = { '铭运': '欧洲空派包税B价-大陆飞', '瑞易达': '欧洲空运VAT-CN' };
-  const DE_TRUCK = { '铭运': '欧洲卡航-递延（不包税）', '瑞易达': '欧洲卡航-递延（不包税）' };
-  const DE_TRUCK_TAX = { '铭运': '欧洲卡航-包税', '瑞易达': '中欧卡航包税' };
+  // v1.6.11：铭运卡航统一选择「欧洲卡航-卡派递延（不包税）」（德国 / 6号德国站 / 英国 / 欧洲其他国家都统一）。
+  const DE_TRUCK = { '铭运': '欧洲卡航-卡派递延（不包税）', '瑞易达': '欧洲卡航-递延（不包税）' };
+  const DE_TRUCK_TAX = { '铭运': '欧洲卡航-卡派递延（不包税）', '瑞易达': '中欧卡航包税' };
   const UK_AIR = { '瑞易达': '英国空运VAT-CN', '铭运': '英国空派-递延不包税' };
-  const UK_TRUCK = { '瑞易达': '英国卡航VAT', '铭运': '英国卡航-递延（不包税）' };
+  const UK_TRUCK = { '瑞易达': '英国卡航VAT', '铭运': '欧洲卡航-卡派递延（不包税）' };
   // 瑞易达卡航：非德国、非英国（法国/意大利/西班牙/荷兰/波兰）走中欧丝路
-  const EU_TRUCK = { '瑞易达': '中欧丝路' };
+  const EU_TRUCK = { '铭运': '欧洲卡航-卡派递延（不包税）', '瑞易达': '中欧丝路' };
   const EXPRESS = { '瑞易达': 'UPS-WE特快包税' };
   const COUNTRY_NAMES = ['美国', '加拿大', '德国', '英国', '法国', '意大利', '西班牙', '荷兰', '波兰'];
 
@@ -134,7 +135,8 @@
       '美转加美森正班限时达-卡派（CLX）', '加拿大快递', '加拿大空派-经济专线（6000）',
       '英国卡航-递延（不包税）', '英国铁路-递延不包税', '欧洲空派包税B价-大陆飞',
       '英国空派-递延不包税 （经济线）', '英国空派-递延不包税（快线）',
-      '欧洲铁路-卡派直送', '欧洲空派包税C价-香港/韩国飞-（带电）', '欧洲卡航-包税', '欧洲卡航-递延（不包税）'
+      '欧洲铁路-卡派直送', '欧洲空派包税C价-香港/韩国飞-（带电）', '欧洲卡航-包税', '欧洲卡航-递延（不包税）',
+      '欧洲卡航-卡派递延（不包税）'
     ],
     '瑞易达': [
       '快递物流', '空运物流', '卡航物流', '海运物流', '铁路物流', '美森限时达', '美森卡派',
@@ -209,6 +211,7 @@
     { key: 'UK_TRUCK|铭运|统一', group: '英国卡航', carrier: '铭运', label: '统一', get: () => UK_TRUCK['铭运'], set: v => { UK_TRUCK['铭运'] = v; } },
     { key: 'UK_TRUCK|瑞易达|统一', group: '英国卡航', carrier: '瑞易达', label: '统一', get: () => UK_TRUCK['瑞易达'], set: v => { UK_TRUCK['瑞易达'] = v; } },
     { key: 'EU_TRUCK|瑞易达|统一', group: '欧洲其他国家卡航（法/意/西/荷/波）', carrier: '瑞易达', label: '统一', get: () => EU_TRUCK['瑞易达'], set: v => { EU_TRUCK['瑞易达'] = v; } },
+    { key: 'EU_TRUCK|铭运|统一', group: '欧洲其他国家卡航（法/意/西/荷/波）', carrier: '铭运', label: '统一', get: () => EU_TRUCK['铭运'], set: v => { EU_TRUCK['铭运'] = v; } },
     { key: 'EXPRESS|瑞易达|统一', group: '快递', carrier: '瑞易达', label: '统一', get: () => EXPRESS['瑞易达'], set: v => { EXPRESS['瑞易达'] = v; } }
   ];
   const DEFAULT_CHANNEL_RULES = {};
@@ -228,16 +231,31 @@
     list.push(channel);
   }
 
+  // 旧版本（v1.6.8–v1.6.10）保存过设置时没有 defaults 字段：
+  // 如果保存值正好是旧默认值（说明用户没改过这一项），升级后跟随新默认值，不覆盖。
+  const LEGACY_RULE_DEFAULTS = {
+    'DE_TRUCK|铭运|统一': '欧洲卡航-递延（不包税）',
+    'DE_TRUCK_TAX|铭运|统一': '欧洲卡航-包税',
+    'UK_TRUCK|铭运|统一': '英国卡航-递延（不包税）'
+  };
+
   function loadUserSettings() {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); } catch (e) { saved = null; }
     if (!saved || typeof saved !== 'object') saved = {};
     USER_SETTINGS = saved;
     const rules = saved.rules && typeof saved.rules === 'object' ? saved.rules : {};
+    const savedDefaults = saved.defaults && typeof saved.defaults === 'object' ? saved.defaults : null;
     CHANNEL_RULES.forEach(d => {
       const v = rules[d.key];
       if (typeof v !== 'string' || !v.trim()) return;
       const text = v.trim();
+      if (text === d.get()) return;
+      if (savedDefaults) {
+        if (typeof savedDefaults[d.key] === 'string' && savedDefaults[d.key] === text) return;
+      } else if (LEGACY_RULE_DEFAULTS[d.key] === text) {
+        return;
+      }
       try { d.set(text); ensureCarrierChannelOption(d.carrier, text); } catch (e) {}
     });
     return saved;
@@ -1715,7 +1733,8 @@
   }
 
   function saveUserSettings(silent) {
-    const payload = { options: readOptions(), rules: {}, savedAt: Date.now() };
+    const payload = { options: readOptions(), rules: {}, defaults: {}, savedAt: Date.now() };
+    Object.keys(DEFAULT_CHANNEL_RULES).forEach(k => { payload.defaults[k] = DEFAULT_CHANNEL_RULES[k]; });
     CHANNEL_RULES.forEach(d => { payload.rules[d.key] = d.get(); });
     USER_SETTINGS = payload;
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(payload)); } catch (e) {}
