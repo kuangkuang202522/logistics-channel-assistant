@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         物流渠道判断助手
 // @namespace    local.logistics.channel
-// @version      1.6.11
+// @version      1.6.12
 // @homepageURL  https://kuangkuang202522.github.io/logistics-channel-assistant/
 // @updateURL    https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @downloadURL  https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @supportURL   https://github.com/kuangkuang202522/logistics-channel-assistant/issues
-// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单；v1.6.4 美国海运到货时间改为按本周统一计算：下周三+20天，其他渠道不变；v1.6.5 英国空运、德国空运优先走瑞易达：英国空运VAT-CN / 欧洲空运VAT-CN；v1.6.6 面板底部新增「整页货件信息检查」：提取当前页全部货件，逐票检查 Reference ID 不能为空、发货单号（SP…）不能为空、最右侧状态显示 SHIPPED 已发货，异常标红并可复制结果；v1.6.7 整页检查：IN_TRANSIT 已发货也算正常；汇总右侧附异常货件号+创建人；默认只显示异常行（无异常则留空），可点按钮切换显示全部；v1.6.8 面板顶部改为三个切换页签「自动生成发货单 / 识别跑发票信息 / 发货单生成设置」，新增「发货单生成设置」：识别分组设置与每个国家/分区/运输方式/货代的默认渠道都可自主修改，自动保存到本机，下次打开继续生效；v1.6.9 简化「自动生成发货单」：下方分组明细表默认收起，只保留一行生成栏（确认并自动生成全部 + 查看分组明细），避免与上方渠道判断结果重复；分组明细仍可展开改渠道/单组生成；v1.6.10 「识别与分组设置」移回「自动生成发货单」页签顶部；页签做区分：「自动生成发货单」带主功能标识，「发货单生成设置」改为右侧齿轮自定义设置样式；v1.6.11 铭运卡航渠道统一选择「欧洲卡航-卡派递延（不包税）」（德国/6号德国站/英国/欧洲其他国家），旧版保存的未改动默认值自动跟随新默认
+// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单；v1.6.4 美国海运到货时间改为按本周统一计算：下周三+20天，其他渠道不变；v1.6.5 英国空运、德国空运优先走瑞易达：英国空运VAT-CN / 欧洲空运VAT-CN；v1.6.6 面板底部新增「整页货件信息检查」：提取当前页全部货件，逐票检查 Reference ID 不能为空、发货单号（SP…）不能为空、最右侧状态显示 SHIPPED 已发货，异常标红并可复制结果；v1.6.7 整页检查：IN_TRANSIT 已发货也算正常；汇总右侧附异常货件号+创建人；默认只显示异常行（无异常则留空），可点按钮切换显示全部；v1.6.8 面板顶部改为三个切换页签「自动生成发货单 / 识别跑发票信息 / 发货单生成设置」，新增「发货单生成设置」：识别分组设置与每个国家/分区/运输方式/货代的默认渠道都可自主修改，自动保存到本机，下次打开继续生效；v1.6.9 简化「自动生成发货单」：下方分组明细表默认收起，只保留一行生成栏（确认并自动生成全部 + 查看分组明细），避免与上方渠道判断结果重复；分组明细仍可展开改渠道/单组生成；v1.6.10 「识别与分组设置」移回「自动生成发货单」页签顶部；页签做区分：「自动生成发货单」带主功能标识，「发货单生成设置」改为右侧齿轮自定义设置样式；v1.6.11 铭运卡航渠道统一选择「欧洲卡航-卡派递延（不包税）」（德国/6号德国站/英国/欧洲其他国家），旧版保存的未改动默认值自动跟随新默认；v1.6.12 新增页签「海运慢船判断」：按盛稳达报价表 59 个站点判断当前页美国海运货件，命中站点→盛稳达，否则→盛稳提
 // @author       local
 // @match        https://www.mabangerp.com/*
 // @match        https://amz1.mabangerp.com/*
@@ -110,6 +110,17 @@
   const EU_TRUCK = { '铭运': '欧洲卡航-卡派递延（不包税）', '瑞易达': '中欧丝路' };
   const EXPRESS = { '瑞易达': 'UPS-WE特快包税' };
   const COUNTRY_NAMES = ['美国', '加拿大', '德国', '英国', '法国', '意大利', '西班牙', '荷兰', '波兰'];
+
+  // ---------- v1.6.12：盛稳达报价表站点（海运慢船：命中→盛稳达，否则→盛稳提） ----------
+  // 来源：盛稳达（华南COSCO快船；华东COSCO快船/CPX森罗统配）报价表，共 59 个美国 FBA 仓库。
+  const SWD_WAREHOUSES = [
+    'ONT8', 'LGB8', 'LAX9', 'SBD1', 'SMF3', 'SCK4', 'LAS1', 'GYR3', 'GYR2', 'VGT2', 'GEU2', 'GEU3', 'MIT2', 'FAT2', 'MCE1', 'ABQ2',
+    'FTW1', 'IAH3', 'MDW2', 'MQJ1', 'IND9', 'RFD2', 'FWA4', 'DFW6', 'FTW5', 'ABE8', 'TEB9', 'MEM1', 'AVP1', 'SWF2', 'RMN3', 'RDU2',
+    'CLT2', 'ORF2', 'POC1', 'POC3', 'POC2', 'TCY1', 'TCY2', 'HLI2', 'PSP3', 'MCC1', 'SCK8', 'QXY8', 'CMH3', 'TEB6', 'TEB3', 'TEB4',
+    'SWF1', 'HGR6', 'LBE1', 'PIT2', 'TOL3', 'BNA6', 'MCI4', 'IUSJ', 'IUSP', 'IUSW', 'IUTE'
+  ];
+  const SWD_SET = {};
+  SWD_WAREHOUSES.forEach(code => { SWD_SET[code] = true; });
 
   // ---------- 生成发货单：货代 id 与实际渠道名 ----------
   const CARRIER_ID = { '天盛': 36298, '铭运': 25932, '瑞易达': 27168 };
@@ -1274,6 +1285,18 @@
       .lca-tab-main.active{background:#2563eb;border-color:#2563eb;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.3)}
       .lca-tab-main.active .tab-tag{background:#fff;color:#1d4ed8}
       .lca-tab-invoice.active{background:#0f766e;border-color:#0f766e;color:#fff;box-shadow:0 4px 12px rgba(15,118,110,.25)}
+      .lca-tab-slow{border-color:#fdba74;background:#fff7ed;color:#c2410c}
+      .lca-tab-slow.active{background:#ea580c;border-color:#ea580c;color:#fff;box-shadow:0 4px 12px rgba(234,88,12,.25)}
+      .audit-chip.orange{border-color:#fdba74;background:#fff7ed;color:#c2410c}
+      #lca-slow-summary{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 4px}
+      #lca-slow-result table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;margin-top:6px}
+      #lca-slow-result th,#lca-slow-result td{padding:7px 7px;border-bottom:1px solid #eef1f5;text-align:left;vertical-align:top}
+      #lca-slow-result th{background:#f8fafc;color:#475569;font-weight:700;white-space:nowrap}
+      #lca-slow-result tbody tr:nth-child(even){background:#fcfdff}
+      #lca-slow-result td.slow-shipno{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:13px;color:#1e293b;white-space:nowrap}
+      #lca-slow-result td.slow-wh{font-family:ui-monospace,Consolas,monospace;font-weight:700;color:#0369a1;white-space:nowrap}
+      #lca-slow-result td.slow-swd{color:#15803d;font-weight:800}
+      #lca-slow-result td.slow-swt{color:#c2410c;font-weight:800}
       .lca-tab-settings{margin-left:auto;border-style:dashed;border-color:#94a3b8;background:#f8fafc;color:#475569}
       .lca-tab-settings .tab-ico{font-size:14px;line-height:1}
       .lca-tab-settings.active{background:#334155;border-color:#334155;border-style:solid;color:#fff;box-shadow:0 4px 12px rgba(51,65,85,.25)}
@@ -1301,6 +1324,7 @@
       </div>
       <div class="lca-tabs">
         <button class="lca-tab lca-tab-main active" data-lca-tab="generate" type="button"><span>自动生成发货单</span><span class="tab-tag">主功能</span></button>
+        <button class="lca-tab lca-tab-slow" data-lca-tab="slowsea" type="button">海运慢船判断</button>
         <button class="lca-tab lca-tab-invoice" data-lca-tab="invoice" type="button">识别跑发票信息</button>
         <button class="lca-tab lca-tab-settings" data-lca-tab="settings" type="button"><span class="tab-ico">⚙</span>发货单生成设置</button>
       </div>
@@ -1343,6 +1367,18 @@
           </div>
           <div class="lca-card" id="lca-result"><div class="lca-hint">结果会显示在这里。</div></div>
           <div class="lca-card" id="lca-gen"><div class="lca-hint">生成发货单：先判断渠道，再按「仓库 + 货代 + 渠道」自动勾选并生成。</div></div>
+        </div>
+        <div class="lca-tab-pane" id="lca-tab-slowsea">
+          <div class="lca-card" id="lca-slow">
+            <div class="audit-head">
+              <span class="audit-title">海运慢船渠道判断（能发盛稳达，否则发盛稳提）</span>
+              <button id="lca-slow-read" class="lca-primary" type="button">判断当前页海运货件</button>
+              <button id="lca-slow-copy" class="lca-secondary" type="button">复制判断结果</button>
+            </div>
+            <div class="lca-hint">只判断当前页的「美国 + 海运」货件：仓库站点在盛稳达报价表内（59 个站点）→ 盛稳达；不在报价表 → 盛稳提。非美国海运货件不参与判断。</div>
+            <div id="lca-slow-summary"></div>
+            <div id="lca-slow-result"><div class="lca-hint">切换到本页签或点「判断当前页海运货件」开始判断。</div></div>
+          </div>
         </div>
         <div class="lca-tab-pane" id="lca-tab-invoice">
           <div class="lca-card" id="lca-audit">
@@ -1588,6 +1624,7 @@
       GEN_SHOW_DETAIL = false;
       if (renderNow) render();
       loadAudit();
+      loadSlowSea(0);
 
       const short = expected > 0 && ROWS.length < expected;
       const incompleteGroups = ROWS.length === 5 ? incompleteUsGroups(ROWS) : [];
@@ -1678,6 +1715,7 @@
       p.classList.toggle('active', p.id === 'lca-tab-' + name);
     });
     if (name === 'invoice') loadAudit();
+    if (name === 'slowsea') loadSlowSea(0);
     if (name === 'generate' && !ROWS.length) loadFromPage();
   }
   Array.from(shadow.querySelectorAll('.lca-tab')).forEach(b => {
@@ -2261,6 +2299,83 @@
     return lines.join('\n');
   }
 
+  // ---------- v1.6.12：海运慢船渠道判断（盛稳达 / 盛稳提） ----------
+  let SLOW_ROWS = [];
+
+  function slowSeaJudge(rows) {
+    const applicable = [];
+    let skippedCount = 0;
+    (rows || []).forEach(r => {
+      if (!r) return;
+      if (r.country !== '美国' || r.method !== '海运') { skippedCount += 1; return; }
+      const wh = String(r.wh || '').trim().toUpperCase();
+      const base = wh.split('-')[0];
+      const hit = !!(SWD_SET[wh] || SWD_SET[base]);
+      const zoneInfo = usRegion(wh, r.address || '');
+      applicable.push({
+        no: r.no, store: r.store || '', wh, zone: zoneInfo[0] || '',
+        target: hit ? '盛稳达' : '盛稳提', hit
+      });
+    });
+    return { applicable, skippedCount };
+  }
+
+  function renderSlowSea(rows) {
+    const box = $('#lca-slow-result'), sumEl = $('#lca-slow-summary');
+    if (!box) return;
+    const res = slowSeaJudge(rows);
+    const list = res.applicable;
+    SLOW_ROWS = list;
+    const swdN = list.filter(x => x.hit).length;
+    const swtN = list.length - swdN;
+    if (sumEl) {
+      sumEl.innerHTML = `<span class="audit-chip ok">盛稳达 ${swdN} 票</span>`
+        + `<span class="audit-chip orange">盛稳提 ${swtN} 票</span>`
+        + `<span class="audit-chip">美国海运共 ${list.length} 票</span>`
+        + `<span class="audit-chip">其他货件 ${res.skippedCount} 票不参与</span>`;
+    }
+    if (!list.length) {
+      box.innerHTML = '<div class="lca-hint">当前页没有「美国 + 海运」货件，无需判断盛稳达 / 盛稳提。</div>';
+      return;
+    }
+    let html = '<table><thead><tr><th>货件号</th><th>店铺</th><th>仓库</th><th>分区</th><th>判断结果</th><th>依据</th></tr></thead><tbody>';
+    list.forEach(r => {
+      html += `<tr><td class="slow-shipno">${esc(r.no)}</td><td>${esc(r.store)}</td>`
+        + `<td class="slow-wh">${esc(r.wh || '（空）')}</td><td>${esc(r.zone)}</td>`
+        + `<td class="${r.hit ? 'slow-swd' : 'slow-swt'}">${esc(r.target)}</td>`
+        + `<td>${r.hit ? '在盛稳达报价表内' : '不在盛稳达报价表'}</td></tr>`;
+    });
+    html += '</tbody></table>';
+    box.innerHTML = html;
+  }
+
+  function loadSlowSea(retry = 0) {
+    const box = $('#lca-slow-result'), sumEl = $('#lca-slow-summary');
+    if (!box) return;
+    const found = readPageRows();
+    if (found.rows && found.rows.length) {
+      renderSlowSea(found.rows);
+      return;
+    }
+    if (retry < 20) {
+      if (sumEl) sumEl.innerHTML = '';
+      box.innerHTML = `<div class="lca-hint">正在等待货件表格加载…（${retry + 1}/20）</div>`;
+      setTimeout(() => loadSlowSea(retry + 1), 500);
+    } else {
+      if (sumEl) sumEl.innerHTML = '';
+      box.innerHTML = '<div class="lca-empty">当前页未识别到 FBA 货件；请确认在马帮 FBA 货件页、页面已加载完，再点「判断当前页海运货件」。</div>';
+    }
+  }
+
+  function slowCopyText() {
+    const lines = ['货件号\t店铺\t仓库\t分区\t判断结果\t依据'];
+    SLOW_ROWS.forEach(r => lines.push([
+      r.no, r.store || '', r.wh || '', r.zone || '', r.target,
+      r.hit ? '在盛稳达报价表内' : '不在盛稳达报价表'
+    ].join('\t')));
+    return lines.join('\n');
+  }
+
   resultEl.addEventListener('change', (e) => {
     const t = e.target;
     if (t.matches('select[data-method-no]')) {
@@ -2390,6 +2505,31 @@
         try { document.execCommand('copy'); auditCopyBtn.textContent = '已复制'; } catch (_) { auditCopyBtn.textContent = '复制失败'; }
         ta.remove();
         setTimeout(() => { auditCopyBtn.textContent = '复制检查结果'; }, 1200);
+      }
+    });
+  }
+
+  // ---------- 海运慢船判断：按钮事件（v1.6.12） ----------
+  const slowReadBtn = $('#lca-slow-read');
+  if (slowReadBtn) {
+    slowReadBtn.addEventListener('click', () => loadSlowSea(0));
+  }
+  const slowCopyBtn = $('#lca-slow-copy');
+  if (slowCopyBtn) {
+    slowCopyBtn.addEventListener('click', async () => {
+      if (!SLOW_ROWS.length) return;
+      const text = slowCopyText();
+      try {
+        await navigator.clipboard.writeText(text);
+        slowCopyBtn.textContent = '已复制';
+        setTimeout(() => { slowCopyBtn.textContent = '复制判断结果'; }, 1200);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); slowCopyBtn.textContent = '已复制'; } catch (_) { slowCopyBtn.textContent = '复制失败'; }
+        ta.remove();
+        setTimeout(() => { slowCopyBtn.textContent = '复制判断结果'; }, 1200);
       }
     });
   }

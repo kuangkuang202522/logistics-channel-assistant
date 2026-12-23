@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>物流渠道判断助手 v1.6.11</title>
+  <title>物流渠道判断助手 v1.6.12</title>
   <style>
     :root { color-scheme: light; }
     body {
@@ -60,33 +60,35 @@
 <body>
   <div class="wrap">
     <div class="card">
-      <div class="badge">v1.6.11 · GitHub 自动更新</div>
+      <div class="badge">v1.6.12 · GitHub 自动更新</div>
       <h1>物流渠道判断助手</h1>
       <div class="sub">马帮 / Teambition 页面悬浮物流渠道判断，支持美国 5 票分组、逐票改货代、按货代分组展示，并自动填写到货时间。</div>
 
-      <h2>v1.6.11 更新</h2>
+      <h2>v1.6.12 更新</h2>
       <ul>
-        <li>铭运卡航渠道统一选择 <code>欧洲卡航-卡派递延（不包税）</code>：
+        <li>顶部新增页签「海运慢船判断」（橙色标签）：<b>海运慢船渠道判断（能发盛稳达，否则发盛稳提）</b>
         <ul>
-        <li>德国卡航（非 6 号德国站）→ <code>欧洲卡航-卡派递延（不包税）</code>
+        <li>只判断当前页的「美国 + 海运」货件；非美国 / 非海运货件不参与
         </li>
-        <li>6 号德国站卡航 → <code>欧洲卡航-卡派递延（不包税）</code>
+        <li>仓库站点在盛稳达报价表内（59 个美国 FBA 仓库）→ 判断为 <code>盛稳达</code>
         </li>
-        <li>英国卡航 → <code>欧洲卡航-卡派递延（不包税）</code>
+        <li>仓库站点不在报价表内 → 判断为 <code>盛稳提</code>
         </li>
-        <li>欧洲其他国家卡航（法 / 意 / 西 / 荷 / 波）→ <code>欧洲卡航-卡派递延（不包税）</code>
+        <li>兼容报价表里的 <code>ORF2-5045</code>、<code>TOL3-43551</code>，按 <code>ORF2</code>、<code>TOL3</code> 识别
         </li></ul>
         </li>
-        <li>铭运可选渠道列表新增 <code>欧洲卡航-卡派递延（不包税）</code>，生成发货单时可按该名称匹配
+        <li>页签内展示汇总（盛稳达票数 / 盛稳提票数 / 美国海运共几票 / 其他货件不参与票数）和明细表（货件号、店铺、仓库、分区、判断结果、依据）
         </li>
-        <li>「发货单生成设置」同步更新铭运卡航默认值，并补充「欧洲其他国家卡航」的铭运规则（共 33 条）
+        <li>支持「判断当前页海运货件」手动重跑和「复制判断结果」
         </li>
-        <li>兼容旧版已保存设置：保存值仍是旧默认（说明没改过）的铭运卡航项自动跟随新默认；用户手工改过的值保持不变
+        <li>切换到该页签或读取页面时自动判断
         </li>
-        <li>瑞易达卡航、其他国家及之前全部功能保持不变
+        <li>盛稳达报价表站点清单（59 个）：ONT8、LGB8、LAX9、SBD1、SMF3、SCK4、LAS1、GYR3、GYR2、VGT2、GEU2、GEU3、MIT2、FAT2、MCE1、ABQ2、FTW1、IAH3、MDW2、MQJ1、IND9、RFD2、FWA4、DFW6、FTW5、ABE8、TEB9、MEM1、AVP1、SWF2、RMN3、RDU2、CLT2、ORF2、POC1、POC3、POC2、TCY1、TCY2、HLI2、PSP3、MCC1、SCK8、QXY8、CMH3、TEB6、TEB3、TEB4、SWF1、HGR6、LBE1、PIT2、TOL3、BNA6、MCI4、IUSJ、IUSP、IUSW、IUTE
+        </li>
+        <li>原「自动生成发货单 / 识别跑发票信息 / 发货单生成设置」及之前全部功能保持不变
         </li></ul>
 
-      <a class="btn" href="https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js">安装 / 更新 v1.6.11</a>
+      <a class="btn" href="https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js">安装 / 更新 v1.6.12</a>
       <div class="note">
         已安装旧版本的用户：打开 Tampermonkey 管理面板，对「物流渠道判断助手」点「检查更新」即可，无需重新安装。<br>
         新用户：先安装 Tampermonkey，再点上面的按钮。
