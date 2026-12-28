@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         物流渠道判断助手
 // @namespace    local.logistics.channel
-// @version      1.6.12
+// @version      1.6.14
 // @homepageURL  https://kuangkuang202522.github.io/logistics-channel-assistant/
 // @updateURL    https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @downloadURL  https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @supportURL   https://github.com/kuangkuang202522/logistics-channel-assistant/issues
-// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单；v1.6.4 美国海运到货时间改为按本周统一计算：下周三+20天，其他渠道不变；v1.6.5 英国空运、德国空运优先走瑞易达：英国空运VAT-CN / 欧洲空运VAT-CN；v1.6.6 面板底部新增「整页货件信息检查」：提取当前页全部货件，逐票检查 Reference ID 不能为空、发货单号（SP…）不能为空、最右侧状态显示 SHIPPED 已发货，异常标红并可复制结果；v1.6.7 整页检查：IN_TRANSIT 已发货也算正常；汇总右侧附异常货件号+创建人；默认只显示异常行（无异常则留空），可点按钮切换显示全部；v1.6.8 面板顶部改为三个切换页签「自动生成发货单 / 识别跑发票信息 / 发货单生成设置」，新增「发货单生成设置」：识别分组设置与每个国家/分区/运输方式/货代的默认渠道都可自主修改，自动保存到本机，下次打开继续生效；v1.6.9 简化「自动生成发货单」：下方分组明细表默认收起，只保留一行生成栏（确认并自动生成全部 + 查看分组明细），避免与上方渠道判断结果重复；分组明细仍可展开改渠道/单组生成；v1.6.10 「识别与分组设置」移回「自动生成发货单」页签顶部；页签做区分：「自动生成发货单」带主功能标识，「发货单生成设置」改为右侧齿轮自定义设置样式；v1.6.11 铭运卡航渠道统一选择「欧洲卡航-卡派递延（不包税）」（德国/6号德国站/英国/欧洲其他国家），旧版保存的未改动默认值自动跟随新默认；v1.6.12 新增页签「海运慢船判断」：按盛稳达报价表 59 个站点判断当前页美国海运货件，命中站点→盛稳达，否则→盛稳提
+// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单；v1.6.4 美国海运到货时间改为按本周统一计算：下周三+20天，其他渠道不变；v1.6.5 英国空运、德国空运优先走瑞易达：英国空运VAT-CN / 欧洲空运VAT-CN；v1.6.6 面板底部新增「整页货件信息检查」：提取当前页全部货件，逐票检查 Reference ID 不能为空、发货单号（SP…）不能为空、最右侧状态显示 SHIPPED 已发货，异常标红并可复制结果；v1.6.7 整页检查：IN_TRANSIT 已发货也算正常；汇总右侧附异常货件号+创建人；默认只显示异常行（无异常则留空），可点按钮切换显示全部；v1.6.8 面板顶部改为三个切换页签「自动生成发货单 / 识别跑发票信息 / 发货单生成设置」，新增「发货单生成设置」：识别分组设置与每个国家/分区/运输方式/货代的默认渠道都可自主修改，自动保存到本机，下次打开继续生效；v1.6.9 简化「自动生成发货单」：下方分组明细表默认收起，只保留一行生成栏（确认并自动生成全部 + 查看分组明细），避免与上方渠道判断结果重复；分组明细仍可展开改渠道/单组生成；v1.6.10 「识别与分组设置」移回「自动生成发货单」页签顶部；页签做区分：「自动生成发货单」带主功能标识，「发货单生成设置」改为右侧齿轮自定义设置样式；v1.6.11 铭运卡航渠道统一选择「欧洲卡航-卡派递延（不包税）」（德国/6号德国站/英国/欧洲其他国家），旧版保存的未改动默认值自动跟随新默认；v1.6.12 新增页签「海运慢船判断」：按盛稳达报价表 59 个站点判断当前页美国海运货件，命中站点→盛稳达，否则→盛稳提；v1.6.13 新增春节备货慢船：商品备注含「装箱上M楼，第N周发」的货件强制天盛、渠道海运盛稳达（站点不支持则海运盛稳提），预计送达日期按第1/2/3周分别填 2月7日/2月14日/2月21日（可在设置里改）；识别跑发票信息新增批次号显示与复制；v1.6.14 主功能新增「慢船」勾选与第1~3周选择（美国海运3天盛+2瑞易达，天盛走海运盛稳达/盛稳提，瑞易达不变，到货时间按周）；新增货代「凯琦」：快速达（美国海运，站点+重量>50kg）、T07-欧洲卡航递延-卡派（欧洲卡航，站点+邮编+重量≥21kg）
 // @author       local
 // @match        https://www.mabangerp.com/*
 // @match        https://amz1.mabangerp.com/*
@@ -87,7 +87,8 @@
   const US_SEA = {
     '天盛': { 美东: '盛森提', 美中: '美中-盛森达Pro', 美西: '美西-盛森达Pro' },
     '瑞易达': { 美东: '美森限时达', 美中: '美中-美森正班卡派', 美西: '美西-美森正班卡派' },
-    '铭运': { 美东: '美森快船正班船-UPS派', 美中: '美中-美森快船正班船-卡派', 美西: '美西-美森快船正班船-卡派' }
+    '铭运': { 美东: '美森快船正班船-UPS派', 美中: '美中-美森快船正班船-卡派', 美西: '美西-美森快船正班船-卡派' },
+    '凯琦': { 美东: '快速达', 美中: '快速达', 美西: '快速达' }
   };
   // 美国空运：默认天盛；瑞易达走美国空运-CN。药贴只影响天盛的渠道（天敏提）。
   const US_AIR = {
@@ -102,12 +103,12 @@
   const CA_AIR = { '瑞易达': '加拿大空运-CN', '铭运': '加拿大空运' };
   const DE_AIR = { '铭运': '欧洲空派包税B价-大陆飞', '瑞易达': '欧洲空运VAT-CN' };
   // v1.6.11：铭运卡航统一选择「欧洲卡航-卡派递延（不包税）」（德国 / 6号德国站 / 英国 / 欧洲其他国家都统一）。
-  const DE_TRUCK = { '铭运': '欧洲卡航-卡派递延（不包税）', '瑞易达': '欧洲卡航-递延（不包税）' };
-  const DE_TRUCK_TAX = { '铭运': '欧洲卡航-卡派递延（不包税）', '瑞易达': '中欧卡航包税' };
+  const DE_TRUCK = { '铭运': '欧洲卡航-卡派递延（不包税）', '瑞易达': '欧洲卡航-递延（不包税）', '凯琦': 'T07-欧洲卡航递延-卡派' };
+  const DE_TRUCK_TAX = { '铭运': '欧洲卡航-卡派递延（不包税）', '瑞易达': '中欧卡航包税', '凯琦': 'T07-欧洲卡航递延-卡派' };
   const UK_AIR = { '瑞易达': '英国空运VAT-CN', '铭运': '英国空派-递延不包税' };
   const UK_TRUCK = { '瑞易达': '英国卡航VAT', '铭运': '欧洲卡航-卡派递延（不包税）' };
   // 瑞易达卡航：非德国、非英国（法国/意大利/西班牙/荷兰/波兰）走中欧丝路
-  const EU_TRUCK = { '铭运': '欧洲卡航-卡派递延（不包税）', '瑞易达': '中欧丝路' };
+  const EU_TRUCK = { '铭运': '欧洲卡航-卡派递延（不包税）', '瑞易达': '中欧丝路', '凯琦': 'T07-欧洲卡航递延-卡派' };
   const EXPRESS = { '瑞易达': 'UPS-WE特快包税' };
   const COUNTRY_NAMES = ['美国', '加拿大', '德国', '英国', '法国', '意大利', '西班牙', '荷兰', '波兰'];
 
@@ -122,15 +123,129 @@
   const SWD_SET = {};
   SWD_WAREHOUSES.forEach(code => { SWD_SET[code] = true; });
 
+  function isSwdWarehouse(code) {
+    const wh = String(code || '').trim().toUpperCase();
+    if (!wh) return false;
+    return !!(SWD_SET[wh] || SWD_SET[wh.split('-')[0]]);
+  }
+
+  // ---------- v1.6.14：凯琦 ----------
+  // 快速达：美国海运；仓库站点在列表内且重量 > 50kg。
+  // T07-欧洲卡航递延-卡派：欧洲卡航；站点 + 邮编在列表内且重量 >= 21kg。
+  const KAIQI_QUICK_WAREHOUSES = [
+    'ONT8', 'LGB8', 'LAX9', 'SBD1', 'POC1', 'POC2', 'POC3', 'IUSP', 'LGB4', 'LGB6', 'FAT2', 'SNA4', 'SBD2', 'PSP3',
+    'MCE1', 'HLI2', 'SMF3', 'SMF6', 'SCK1', 'SCK8', 'SCK4', 'TCY1', 'TCY2', 'QXY8', 'MCC1', 'BJC1', 'DEN8', 'PHX5',
+    'PHX7', 'GYR2', 'GYR3', 'GEU3', 'MIT2', 'GEU2', 'ABQ2', 'LAS6', 'LAS1', 'VGT2', 'PDX7', 'SLC2', 'GEG2', 'FTW1',
+    'IAH3', 'MDW2', 'RFD2', 'IND9', 'FWA4', 'MQJ1', 'CLT2', 'RDU2', 'ABE8', 'TEB9', 'SWF2', 'MEM1', 'AVP1', 'RMN3', 'ORF2'
+  ];
+  const KAIQI_QUICK_SET = {};
+  KAIQI_QUICK_WAREHOUSES.forEach(code => { KAIQI_QUICK_SET[code] = true; });
+  const KAIQI_EU_POSTCODES = {
+    DTM2: ['44145'],
+    WRO5: ['06126', '02977', '59225'],
+    HAJ1: ['38350'],
+    DTM1: ['59368'],
+    BER8: ['12529'],
+    POZ1: ['02977', '62080'],
+    DTM9: ['58454'],
+    KSF7: ['34466'],
+    XWR3: ['04758'],
+    XDR1: ['04758'],
+    XPLC: ['04758'],
+    WRO1: ['04758'],
+    LCJ2: ['04758'],
+    XPO1: ['04758'],
+    MHG9: ['63801'],
+    KTW5: ['04758'],
+    DUS2: ['47495'],
+    IEUB: ['52477'],
+    LEJ3: ['39171'],
+    POZ2: ['02977'],
+    PRG2: ['02977'],
+    WRO2: ['02977'],
+    SZZ1: ['02977'],
+    XFK1: ['76661']
+  };
+  function kaiqiWeightOf(row) {
+    const pack = Number(row && row.packWeight);
+    if (Number.isFinite(pack) && pack > 0) return pack;
+    const goods = Number(row && row.goodsWeight);
+    if (Number.isFinite(goods) && goods > 0) return goods;
+    const w = parseFloat(row && row.weight);
+    return Number.isFinite(w) ? w : 0;
+  }
+  function kaiqiPostcodeOf(row) {
+    const z = zipOf((row && row.address) || '');
+    if (z) return z;
+    return String((row && row.postcode) || '').trim();
+  }
+  function kaiqiQuickCheck(row) {
+    const wh = String((row && row.wh) || '').trim().toUpperCase();
+    if (!KAIQI_QUICK_SET[wh]) return { ok: false, reason: '站点不在凯琦快速达列表' };
+    const w = kaiqiWeightOf(row);
+    if (!(w > 50)) return { ok: false, reason: '重量需大于50kg（当前 ' + (w || 0) + 'kg）' };
+    return { ok: true, reason: '站点支持且重量>50kg' };
+  }
+  function kaiqiEuCheck(row) {
+    const wh = String((row && row.wh) || '').trim().toUpperCase();
+    const posts = KAIQI_EU_POSTCODES[wh];
+    if (!posts) return { ok: false, reason: '站点不在凯琦T07列表' };
+    const z = String(kaiqiPostcodeOf(row) || '').trim();
+    const hit = posts.some(p => p === z || String(Number(p)) === String(Number(z)));
+    if (!hit) return { ok: false, reason: '站点+邮编不在凯琦T07列表' };
+    const w = kaiqiWeightOf(row);
+    if (!(w >= 21)) return { ok: false, reason: '重量需21kg以上（当前 ' + (w || 0) + 'kg）' };
+    return { ok: true, reason: '站点+邮编支持且重量≥21kg' };
+  }
+
+  // ---------- v1.6.13：春节备货慢船 ----------
+  // 商品备注（printRemark）含「装箱上M楼，第N周发」→ 春节备货，走慢船：
+  // 天盛 + 海运盛稳达（仓库不在盛稳达报价表则海运盛稳提）；预计送达日期按第N周取值。
+  const CNY_DEFAULT_DATES = { '1': '2027-02-07', '2': '2027-02-14', '3': '2027-02-21' };
+  function cnWeekNumber(text) {
+    const s = String(text || '').trim();
+    if (/^\d+$/.test(s)) return parseInt(s, 10) || 0;
+    const map = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8 };
+    return map[s] || 0;
+  }
+  function detectCnyWeekFromTexts(texts) {
+    for (const raw of (texts || [])) {
+      const t = String(raw || '').trim();
+      if (!t) continue;
+      const m = t.match(/第\s*([0-9一二三四五六七八九十]+)\s*周\s*发?/);
+      if (!m) continue;
+      if (!/装箱上\s*\d+\s*楼/.test(t) && !/慢船/.test(t)) continue;
+      const week = cnWeekNumber(m[1]);
+      if (week) return { week, remark: t };
+    }
+    return null;
+  }
+  function detectCnyWeekFromItem(item) {
+    const texts = [];
+    if (item) {
+      if (item.printRemark) texts.push(item.printRemark);
+      if (item.remark) texts.push(item.remark);
+      if (Array.isArray(item.stockList)) {
+        item.stockList.forEach(s => {
+          if (!s) return;
+          if (s.printRemark) texts.push(s.printRemark);
+          if (s.remark) texts.push(s.remark);
+        });
+      }
+    }
+    return detectCnyWeekFromTexts(texts);
+  }
+
   // ---------- 生成发货单：货代 id 与实际渠道名 ----------
-  const CARRIER_ID = { '天盛': 36298, '铭运': 25932, '瑞易达': 27168 };
-  const CARRIER_LABEL = { '天盛': '天盛物流', '铭运': '广东铭运物流', '瑞易达': '瑞易达物流' };
+  const CARRIER_ID = { '天盛': 36298, '铭运': 25932, '瑞易达': 27168, '凯琦': 50371 };
+  const CARRIER_LABEL = { '天盛': '天盛物流', '铭运': '广东铭运物流', '瑞易达': '瑞易达物流', '凯琦': '凯琦物流' };
 
   // ---------- 结果分组主题（按货代分开显示） ----------
   const CARRIER_THEME = {
     '天盛': { cls: 'ts' },
     '瑞易达': { cls: 'ryd' },
     '铭运': { cls: 'my' },
+    '凯琦': { cls: 'kq' },
     '待分配': { cls: 'todo' },
     '待定': { cls: 'pending' }
   };
@@ -138,7 +253,7 @@
     return CARRIER_THEME[name] || { cls: 'other' };
   }
   const MB_CHANNELS = {
-    '天盛': ['空运天敏提', '空运天翼提', '海运盛森提Pro', '海运盛森达Pro', '海运盛森达', '海运盛森提', '海运盛稳达'],
+    '天盛': ['空运天敏提', '空运天翼提', '海运盛森提Pro', '海运盛森达Pro', '海运盛森达', '海运盛森提', '海运盛稳达', '海运盛稳提'],
     '铭运': [
       '快递物流', '香港UPS红单包税-5000', '卡航物流', '海运物流',
       '英国空派-递延不包税（香港/韩国飞）', '美国海运-美森快船正班船-卡派',
@@ -155,7 +270,8 @@
       'UPS-WE包税', 'UPS-WE特快包税', '大陆UPS红单', '英国空运-CN', '中欧卡航包税',
       '英国卡航VAT', '英国铁路普快VAT', '英国铁路特快VAT', '加拿大限时达',
       '加拿大美森海卡', '中欧班列普快', '中欧丝路', '欧洲卡航-递延（不包税）', '英国卡航-递延（不包税）'
-    ]
+    ],
+    '凯琦': ['快速达', 'T07-欧洲卡航递延-卡派']
   };
   const CHANNEL_ALIAS = {
     '天盛|天敏提': '空运天敏提',
@@ -200,6 +316,9 @@
     { key: 'US_SEA|铭运|美东', group: '美国海运', carrier: '铭运', label: '美东', get: () => US_SEA['铭运']['美东'], set: v => { US_SEA['铭运']['美东'] = v; } },
     { key: 'US_SEA|铭运|美中', group: '美国海运', carrier: '铭运', label: '美中', get: () => US_SEA['铭运']['美中'], set: v => { US_SEA['铭运']['美中'] = v; } },
     { key: 'US_SEA|铭运|美西', group: '美国海运', carrier: '铭运', label: '美西', get: () => US_SEA['铭运']['美西'], set: v => { US_SEA['铭运']['美西'] = v; } },
+    { key: 'US_SEA|凯琦|美东', group: '美国海运', carrier: '凯琦', label: '美东（快速达）', get: () => US_SEA['凯琦']['美东'], set: v => { US_SEA['凯琦']['美东'] = v; } },
+    { key: 'US_SEA|凯琦|美中', group: '美国海运', carrier: '凯琦', label: '美中（快速达）', get: () => US_SEA['凯琦']['美中'], set: v => { US_SEA['凯琦']['美中'] = v; } },
+    { key: 'US_SEA|凯琦|美西', group: '美国海运', carrier: '凯琦', label: '美西（快速达）', get: () => US_SEA['凯琦']['美西'], set: v => { US_SEA['凯琦']['美西'] = v; } },
     { key: 'US_AIR|天盛|普货', group: '美国空运', carrier: '天盛', label: '普货', get: () => US_AIR['天盛']['普货'], set: v => { US_AIR['天盛']['普货'] = v; } },
     { key: 'US_AIR|天盛|药贴', group: '美国空运', carrier: '天盛', label: '药贴', get: () => US_AIR['天盛']['药贴'], set: v => { US_AIR['天盛']['药贴'] = v; } },
     { key: 'US_AIR|瑞易达|统一', group: '美国空运', carrier: '瑞易达', label: '统一', get: () => US_AIR['瑞易达'], set: v => { US_AIR['瑞易达'] = v; } },
@@ -215,21 +334,26 @@
     { key: 'DE_AIR|瑞易达|统一', group: '德国空运', carrier: '瑞易达', label: '统一', get: () => DE_AIR['瑞易达'], set: v => { DE_AIR['瑞易达'] = v; } },
     { key: 'DE_TRUCK|铭运|统一', group: '德国卡航（非6号德国站）', carrier: '铭运', label: '统一', get: () => DE_TRUCK['铭运'], set: v => { DE_TRUCK['铭运'] = v; } },
     { key: 'DE_TRUCK|瑞易达|统一', group: '德国卡航（非6号德国站）', carrier: '瑞易达', label: '统一', get: () => DE_TRUCK['瑞易达'], set: v => { DE_TRUCK['瑞易达'] = v; } },
+    { key: 'DE_TRUCK|凯琦|统一', group: '德国卡航（非6号德国站）', carrier: '凯琦', label: '统一', get: () => DE_TRUCK['凯琦'], set: v => { DE_TRUCK['凯琦'] = v; } },
     { key: 'DE_TRUCK_TAX|铭运|统一', group: '6号德国站卡航（包税）', carrier: '铭运', label: '统一', get: () => DE_TRUCK_TAX['铭运'], set: v => { DE_TRUCK_TAX['铭运'] = v; } },
     { key: 'DE_TRUCK_TAX|瑞易达|统一', group: '6号德国站卡航（包税）', carrier: '瑞易达', label: '统一', get: () => DE_TRUCK_TAX['瑞易达'], set: v => { DE_TRUCK_TAX['瑞易达'] = v; } },
+    { key: 'DE_TRUCK_TAX|凯琦|统一', group: '6号德国站卡航（包税）', carrier: '凯琦', label: '统一', get: () => DE_TRUCK_TAX['凯琦'], set: v => { DE_TRUCK_TAX['凯琦'] = v; } },
     { key: 'UK_AIR|铭运|统一', group: '英国空运', carrier: '铭运', label: '统一', get: () => UK_AIR['铭运'], set: v => { UK_AIR['铭运'] = v; } },
     { key: 'UK_AIR|瑞易达|统一', group: '英国空运', carrier: '瑞易达', label: '统一', get: () => UK_AIR['瑞易达'], set: v => { UK_AIR['瑞易达'] = v; } },
     { key: 'UK_TRUCK|铭运|统一', group: '英国卡航', carrier: '铭运', label: '统一', get: () => UK_TRUCK['铭运'], set: v => { UK_TRUCK['铭运'] = v; } },
     { key: 'UK_TRUCK|瑞易达|统一', group: '英国卡航', carrier: '瑞易达', label: '统一', get: () => UK_TRUCK['瑞易达'], set: v => { UK_TRUCK['瑞易达'] = v; } },
     { key: 'EU_TRUCK|瑞易达|统一', group: '欧洲其他国家卡航（法/意/西/荷/波）', carrier: '瑞易达', label: '统一', get: () => EU_TRUCK['瑞易达'], set: v => { EU_TRUCK['瑞易达'] = v; } },
     { key: 'EU_TRUCK|铭运|统一', group: '欧洲其他国家卡航（法/意/西/荷/波）', carrier: '铭运', label: '统一', get: () => EU_TRUCK['铭运'], set: v => { EU_TRUCK['铭运'] = v; } },
+    { key: 'EU_TRUCK|凯琦|统一', group: '欧洲其他国家卡航（法/意/西/荷/波）', carrier: '凯琦', label: '统一', get: () => EU_TRUCK['凯琦'], set: v => { EU_TRUCK['凯琦'] = v; } },
     { key: 'EXPRESS|瑞易达|统一', group: '快递', carrier: '瑞易达', label: '统一', get: () => EXPRESS['瑞易达'], set: v => { EXPRESS['瑞易达'] = v; } }
   ];
   const DEFAULT_CHANNEL_RULES = {};
   CHANNEL_RULES.forEach(d => { DEFAULT_CHANNEL_RULES[d.key] = d.get(); });
   const DEFAULT_UI_OPTIONS = {
     methodSel: 'auto', useUsGroup: true, quota: 3, other: '瑞易达',
-    airtype: '普货', usAirCarrier: '天盛', deCarrier: '铭运', ukCarrier: '瑞易达', caCarrier: '铭运'
+    airtype: '普货', usAirCarrier: '天盛', deCarrier: '铭运', ukCarrier: '瑞易达', caCarrier: '铭运',
+    euCarrier: '瑞易达', slowBoat: false, slowWeek: '1',
+    cnyEnable: true, cnyW1: '2027-02-07', cnyW2: '2027-02-14', cnyW3: '2027-02-21'
   };
   let USER_SETTINGS = {};
 
@@ -453,11 +577,14 @@
       // 先按 parentId 和货件号把子行的方式收集起来，再回填给父货件。
       const childMethodByParent = new Map();
       const childMethodByNo = new Map();
+      const childCnyByParent = new Map();
       for (const item of data) {
         if (!item || !item.parentId) continue;
         const method = methodFromItem(item);
-        if (!method) continue;
+        const cnyInfo = detectCnyWeekFromItem(item);
         const pid = String(item.parentId);
+        if (cnyInfo && !childCnyByParent.has(pid)) childCnyByParent.set(pid, cnyInfo);
+        if (!method) continue;
         if (!childMethodByParent.has(pid)) childMethodByParent.set(pid, method);
         const cno = shippNoOf(item);
         if (cno && !childMethodByNo.has(cno)) childMethodByNo.set(cno, method);
@@ -468,9 +595,13 @@
         const no = shippNoOf(item);
         if (!/^(FBA[0-9A-Z]{8,}|[0-9A-Z]{6,}WFB)$/.test(no) || seen.has(no)) continue;
         seen.add(no);
-        const address = item.fbaWarehouseAddress && typeof item.fbaWarehouseAddress === 'object'
-          ? (item.fbaWarehouseAddress.address || item.fbaWarehouseAddress.postcode || '')
+        const fbaAddrObj = item.fbaWarehouseAddress && typeof item.fbaWarehouseAddress === 'object' ? item.fbaWarehouseAddress : null;
+        const address = fbaAddrObj
+          ? (fbaAddrObj.address || fbaAddrObj.postcode || '')
           : pick(item, ['address', 'fbaWarehouseAddress', 'warehouse_address', 'warehouseAddress']);
+        const postcode = fbaAddrObj
+          ? String(fbaAddrObj.postcode || '').trim()
+          : pick(item, ['postcode', 'zip', 'zip_code', 'zipCode', 'warehouse_postcode', 'postal_code']).trim();
         const store = pick(item, ['shop_name', 'shopName', 'store_name', 'storeName', 'shop']);
 
         // 发货仓库 = 子商品行上的 warehouseId / warehouse_name，不是 FBA 目的仓
@@ -490,6 +621,8 @@
         const warehouseId = whPairs.length === 1 ? whPairs[0].id : (whPairs.length ? 0 : parentWhId);
         const warehouseName = whPairs.length === 1 ? whPairs[0].name : (whPairs.length ? '' : parentWhName);
 
+        const cnyInfo = detectCnyWeekFromItem(item) || childCnyByParent.get(String(item.id)) || null;
+
         rows.push({
           no,
           id: Number(item.id) || 0,
@@ -499,9 +632,14 @@
           wh: pick(item, ['logistics_code', 'logisticsCode', 'warehouse', 'warehouseCode', 'warehouse_code', 'fba_warehouse', 'fbaWarehouse']),
           method: methodFromItem(item) || childMethodByParent.get(String(item.id)) || childMethodByNo.get(no) || methodFromDom(no),
           weight: pick(item, ['total_weights', 'totalWeight', 'weight', '装箱总重量']),
+          goodsWeight: Number(item.total_weights || item.totalWeight || item.total_weight || 0) || 0,
+          packWeight: Number(item.pack_weights || item.packWeight || item.pack_weight || 0) || 0,
+          postcode: String(postcode || ''),
           address: String(address || ''),
           name: pick(item, ['shipment_name', 'shipmentName', 'shippName', 'name', 'content', 'remark', '货件名称']),
           batch: pick(item, ['batchNo', 'batch_no', 'batchNumber', 'batch_number', 'inbound_planid', 'inboundPlanId', 'inbound_plan_id', 'planId', 'plan_id']),
+          cnyWeek: cnyInfo ? cnyInfo.week : 0,
+          cnyRemark: cnyInfo ? cnyInfo.remark : '',
           warehouseId,
           warehouseName,
           multiWarehouse: whPairs.length > 1
@@ -701,18 +839,23 @@
     analyze();
     const map = new Map();
     ROWS.forEach(r => {
-      if (!r.carrier || !r.channel || r.channel.indexOf('待') === 0 || r.methodMissing) return;
+      if (!r.carrier || !r.channel || r.channel.indexOf('待') === 0 || r.channel.indexOf('不可用') === 0 || r.methodMissing) return;
       const carrierId = CARRIER_ID[r.carrier];
       if (!carrierId) return;
       const options = MB_CHANNELS[r.carrier] || [];
       const actualChannel = matchChannel(r.carrier, r.channel, options) || r.channel;
-      const key = [r.warehouseId || 0, r.warehouseName || '', r.carrier, actualChannel].join('|');
+      const effWeek = r.cnyApplied ? (r.effWeek || r.cnyWeek || 0) : 0;
+      const cnyKey = r.cnyApplied ? ('|cny' + effWeek + '|' + (r.cnyDate || '')) : '';
+      const key = [r.warehouseId || 0, r.warehouseName || '', r.carrier, actualChannel].join('|') + cnyKey;
       let g = map.get(key);
       if (!g) {
         g = {
           key, warehouseId: r.warehouseId || 0, warehouseName: r.warehouseName || '',
           carrier: r.carrier, carrierId, channel: actualChannel, method: r.method || '',
           country: r.country || '',
+          arrivalDate: r.cnyApplied ? (r.cnyDate || '') : '',
+          cnyWeek: effWeek,
+          slowNote: r.cnyApplied ? String(r.cnyTag || '').replace('预计送达', '到货') : '',
           rows: [], ids: [], shippNos: [], invalid: ''
         };
         map.set(key, g);
@@ -905,7 +1048,8 @@
         ids: g.ids.slice(), shippNos: g.shippNos.slice(),
         warehouseId: g.warehouseId, warehouseName: g.warehouseName,
         carrier: g.carrier, carrierId: g.carrierId, channel: g.channel,
-        method: g.method || '', country: g.country || '', status: 'pending'
+        method: g.method || '', country: g.country || '',
+        arrivalDate: g.arrivalDate || '', cnyWeek: g.cnyWeek || 0, status: 'pending'
       })),
       current: 0,
       startedAt: Date.now()
@@ -1089,7 +1233,7 @@
     if (typeof c.$forceUpdate === 'function') c.$forceUpdate();
     await new Promise(r => setTimeout(r, 700));
 
-    const arrivalDate = arrivalDateForMethod(g.method || '', null, g.country || '');
+    const arrivalDate = g.arrivalDate || arrivalDateForMethod(g.method || '', null, g.country || '');
     if (arrivalDate) {
       const arrival = setInvoiceArrivalDate(c, arrivalDate);
       if (!arrival.key && !arrival.hasEditor && !arrival.hasInput) {
@@ -1197,7 +1341,7 @@
         font:13px/1.6 Consolas,monospace;resize:vertical;background:#fff;color:#111827}
       .lca-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}
       label{font-size:13px;color:#4b5563;display:inline-flex;align-items:center;gap:5px}
-      select,input[type=number]{font-size:13px;padding:6px 8px;border-radius:7px;border:1px solid #d9dce1;background:#fff;color:#111827}
+      select,input[type=number],input[type=date]{font-size:13px;padding:6px 8px;border-radius:7px;border:1px solid #d9dce1;background:#fff;color:#111827}
       input[type=number]{width:64px}
       .lca-primary{border:0;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;padding:8px 16px;cursor:pointer}
       .lca-primary:hover{background:#1d4ed8}
@@ -1223,6 +1367,7 @@
       .ts{--c:#1d4ed8;--bg:#eff6ff;--bd:#bfdbfe}
       .ryd{--c:#c2410c;--bg:#fff7ed;--bd:#fed7aa}
       .my{--c:#6d28d9;--bg:#f5f3ff;--bd:#ddd6fe}
+      .kq{--c:#0369a1;--bg:#f0f9ff;--bd:#bae6fd}
       .todo{--c:#475569;--bg:#f1f5f9;--bd:#cbd5e1}
       .pending{--c:#0f766e;--bg:#f0fdfa;--bd:#99f6e4}
       .other{--c:#334155;--bg:#f8fafc;--bd:#e2e8f0}
@@ -1237,6 +1382,7 @@
       #lca-result .warn{color:#b45309}
       #lca-result .bad{color:#b91c1c}
       #lca-result .group{font-size:10.5px;color:#64748b;background:#f1f5f9;border-radius:999px;padding:1px 6px;white-space:nowrap}
+      #lca-result .cny-tag{color:#c2410c;background:#fff7ed;border:1px solid #fdba74;font-weight:700}
       #lca-result select{padding:4px 6px;font-size:12px;border:1px solid #cbd5e1;border-radius:6px}
       #lca-gen{margin-top:10px}
       #lca-gen table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden}
@@ -1271,6 +1417,7 @@
       #lca-audit tbody tr:nth-child(even){background:#fcfdff}
       #lca-audit tbody tr.audit-bad{background:#fef2f2}
       #lca-audit td.audit-shipno{font-family:ui-monospace,Consolas,monospace;font-weight:800;font-size:13px;color:#1e293b;white-space:nowrap}
+      #lca-audit td.audit-batch{font-family:ui-monospace,Consolas,monospace;font-weight:700;color:#475569;white-space:nowrap}
       #lca-audit td.audit-miss{color:#b91c1c;font-weight:700}
       #lca-audit td.audit-ok{color:#15803d;font-weight:700}
       #lca-audit td.audit-flag{color:#b91c1c;font-weight:700;white-space:nowrap}
@@ -1345,7 +1492,7 @@
               <label><input type="checkbox" id="lca-usgroup" checked> 美国按「5个货件」一组分配</label>
               <label>天盛票数/组 <input id="lca-quota" type="number" min="0" max="5" value="3"></label>
               <label>本周另一家
-                <select id="lca-other"><option>瑞易达</option><option>铭运</option></select>
+                <select id="lca-other"><option>瑞易达</option><option>铭运</option><option>凯琦</option></select>
               </label>
               <label>美国空运货型
                 <select id="lca-airtype"><option>普货</option><option>药贴</option></select>
@@ -1355,12 +1502,24 @@
               </label>
             </div>
             <div class="lca-row">
-              <label>德国货代 <select id="lca-de"><option>铭运</option><option>瑞易达</option></select></label>
+              <label>德国货代 <select id="lca-de"><option>铭运</option><option>瑞易达</option><option>凯琦</option></select></label>
               <label>英国货代 <select id="lca-uk"><option>瑞易达</option><option>铭运</option></select></label>
               <label>加拿大货代 <select id="lca-ca"><option>铭运</option><option>瑞易达</option></select></label>
+              <label>欧洲其他国家货代 <select id="lca-eu"><option>瑞易达</option><option>凯琦</option></select></label>
               <button id="lca-read" class="lca-primary" type="button">快速读取（约0.5秒）</button>
               <button id="lca-copy" class="lca-secondary" type="button">复制结果</button>
               <button id="lca-manual-only" class="lca-secondary" type="button" title="只重新识别当前页，不自动生成；同时取消正在等待的自动生成队列，方便手工选渠道后手动生成">本次只识别不生成</button>
+            </div>
+            <div class="lca-row">
+              <label><input type="checkbox" id="lca-slowboat"> 慢船</label>
+              <label>慢船周次
+                <select id="lca-slowweek">
+                  <option value="1">第1周（2027-02-07）</option>
+                  <option value="2">第2周（2027-02-14）</option>
+                  <option value="3">第3周（2027-02-21）</option>
+                </select>
+              </label>
+              <span class="lca-hint" style="margin-top:0">勾选后：美国海运只发 3 天盛 + 2 瑞易达；天盛走海运盛稳达（站点不支持则海运盛稳提）；瑞易达渠道不变；到货时间按所选周次。</span>
             </div>
             <div class="lca-hint">打开面板会自动快速读取当前页（约0.5秒）。如果提示识别不全，再点一次同一按钮做全量识别。美国海运：优先按马帮批次号、其次按「货件名称」，5票一组；都没有就按连续5票归组。天盛先占美东、再美西、最后美中（默认 3 票），其余给本周另一家。结果表里每一票的货代都能单独改，改完立即生效；改组设置/配额会重置本组手工货代。美国空运默认天盛，可在这里选瑞易达，也可逐票改。其他国家按上面选定的货代自动带出渠道。默认渠道规则在「⚙ 发货单生成设置」里修改，改一次长期生效。</div>
             <div id="lca-status" class="lca-hint"></div>
@@ -1386,9 +1545,10 @@
               <span class="audit-title">识别跑发票信息（整页货件检查）</span>
               <button id="lca-audit-read" class="lca-primary" type="button">提取整页货件信息</button>
               <button id="lca-audit-copy" class="lca-secondary" type="button">复制检查结果</button>
+              <button id="lca-audit-copy-batch" class="lca-secondary" type="button" title="复制当前页所有货件的批次号（去重，每行一个）">复制批次号</button>
               <button id="lca-audit-toggle" class="lca-secondary" type="button">显示全部</button>
             </div>
-            <div class="lca-hint">提取当前页全部货件（不展开也能读到），逐票检查：① Reference ID 不能为空；② 发货单号（SP…）不能为空；③ 最右侧状态必须显示「已发货」（SHIPPED 已发货 / IN_TRANSIT 已发货 都算正常）。默认只显示异常行，可点「显示全部」查看全部；可复制结果。</div>
+            <div class="lca-hint">提取当前页全部货件（不展开也能读到），逐票检查：① Reference ID 不能为空；② 发货单号（SP…）不能为空；③ 最右侧状态必须显示「已发货」（SHIPPED 已发货 / IN_TRANSIT 已发货 都算正常）。表格已附带每个货件的批次号，可点「复制批次号」复制全部批次号（去重）；默认只显示异常行，可点「显示全部」查看全部；可复制结果。</div>
             <div id="lca-audit-summary"></div>
             <div id="lca-audit-result"><div class="lca-hint">点击「提取整页货件信息」开始检查。</div></div>
           </div>
@@ -1402,6 +1562,18 @@
             </div>
             <div class="lca-hint">按国家 / 分区 / 运输方式 / 货代设置自动生成发货单时默认选择的渠道。下拉可直接选马帮渠道名，也可手动输入临时渠道名；改完自动保存，下次打开继续生效。</div>
             <div id="lca-rules-body"></div>
+          </div>
+          <div class="lca-card">
+            <div class="lca-card-title">春节备货慢船设置</div>
+            <div class="lca-row" style="margin-top:0">
+              <label><input type="checkbox" id="lca-cny-enable" checked> 启用春节备货慢船</label>
+            </div>
+            <div class="lca-row">
+              <label>第1周发 预计送达 <input type="date" id="lca-cny-w1" value="2027-02-07"></label>
+              <label>第2周发 预计送达 <input type="date" id="lca-cny-w2" value="2027-02-14"></label>
+              <label>第3周发 预计送达 <input type="date" id="lca-cny-w3" value="2027-02-21"></label>
+            </div>
+            <div class="lca-hint">商品备注（printRemark）含「装箱上M楼，第N周发」或「海运慢船：装箱上M楼，第N周」的货件按春节备货慢船处理；主功能页签勾选「慢船」后也按所选周次取这里的日期。仓库在盛稳达报价表 → 海运盛稳达，否则 → 海运盛稳提；生成发货单时「到货时间」按对应周的预计送达日期填写。改完自动保存，下次打开继续生效。</div>
           </div>
         </div>
       </div>
@@ -1724,6 +1896,7 @@
 
   function readOptions() {
     const quotaRaw = parseInt($('#lca-quota').value, 10);
+    const valOf = (sel) => { const el = $(sel); return el ? String(el.value || '').trim() : ''; };
     return {
       methodSel: $('#lca-method').value,
       useUsGroup: $('#lca-usgroup').checked,
@@ -1733,8 +1906,30 @@
       usAirCarrier: $('#lca-usair').value || '天盛',
       deCarrier: $('#lca-de').value,
       ukCarrier: $('#lca-uk').value,
-      caCarrier: $('#lca-ca').value
+      caCarrier: $('#lca-ca').value,
+      euCarrier: valOf('#lca-eu') || '瑞易达',
+      slowBoat: $('#lca-slowboat') ? $('#lca-slowboat').checked : false,
+      slowWeek: valOf('#lca-slowweek') || '1',
+      cnyEnable: $('#lca-cny-enable') ? $('#lca-cny-enable').checked : true,
+      cnyW1: valOf('#lca-cny-w1') || DEFAULT_UI_OPTIONS.cnyW1,
+      cnyW2: valOf('#lca-cny-w2') || DEFAULT_UI_OPTIONS.cnyW2,
+      cnyW3: valOf('#lca-cny-w3') || DEFAULT_UI_OPTIONS.cnyW3
     };
+  }
+
+  function updateSlowBoatLabels() {
+    const sel = $('#lca-slowweek');
+    const cb = $('#lca-slowboat');
+    const valOf = (id, fb) => { const el = $(id); return (el && el.value) || fb; };
+    const labels = {
+      '1': '第1周（' + valOf('#lca-cny-w1', DEFAULT_UI_OPTIONS.cnyW1) + '）',
+      '2': '第2周（' + valOf('#lca-cny-w2', DEFAULT_UI_OPTIONS.cnyW2) + '）',
+      '3': '第3周（' + valOf('#lca-cny-w3', DEFAULT_UI_OPTIONS.cnyW3) + '）'
+    };
+    if (sel) {
+      Array.from(sel.options).forEach(o => { if (labels[o.value]) o.textContent = labels[o.value]; });
+      sel.disabled = !(cb && cb.checked);
+    }
   }
 
   // ---------- v1.6.8：发货单生成设置（识别选项 + 默认渠道，改完自动保存） ----------
@@ -1757,6 +1952,20 @@
     setSelect('#lca-de', opt.deCarrier || '铭运');
     setSelect('#lca-uk', opt.ukCarrier || '瑞易达');
     setSelect('#lca-ca', opt.caCarrier || '铭运');
+    setSelect('#lca-eu', opt.euCarrier || '瑞易达');
+    const slowCb = $('#lca-slowboat');
+    if (slowCb) slowCb.checked = !!opt.slowBoat;
+    setSelect('#lca-slowweek', opt.slowWeek || '1');
+    const cnyEnable = $('#lca-cny-enable');
+    if (cnyEnable) cnyEnable.checked = opt.cnyEnable !== false;
+    const setDate = (sel, value, fallback) => {
+      const el = $(sel);
+      if (el) el.value = String(value || fallback);
+    };
+    setDate('#lca-cny-w1', opt.cnyW1, DEFAULT_UI_OPTIONS.cnyW1);
+    setDate('#lca-cny-w2', opt.cnyW2, DEFAULT_UI_OPTIONS.cnyW2);
+    setDate('#lca-cny-w3', opt.cnyW3, DEFAULT_UI_OPTIONS.cnyW3);
+    updateSlowBoatLabels();
   }
 
   function setRulesStatus(text) {
@@ -1852,6 +2061,15 @@
 
   function analyze() {
     const opts = readOptions();
+    const cnyEnabled = opts.cnyEnable !== false;
+    const manualSlow = opts.slowBoat === true;
+    const slowWeek = Math.max(1, Math.min(3, parseInt(opts.slowWeek, 10) || 1));
+    const cnyDateOf = (week) => {
+      if (Number(week) === 1) return opts.cnyW1 || CNY_DEFAULT_DATES['1'];
+      if (Number(week) === 2) return opts.cnyW2 || CNY_DEFAULT_DATES['2'];
+      if (Number(week) === 3) return opts.cnyW3 || CNY_DEFAULT_DATES['3'];
+      return '';
+    };
     ROWS.forEach((r, i) => {
       r.idx = i;
       if (COUNTRY_NAMES.indexOf(r.country) < 0) r.country = countryFromStore(r.store) || countryFromAddress(r.address) || '美国';
@@ -1880,9 +2098,12 @@
     const usRows = ROWS.filter(r => r.country === '美国');
     usRows.forEach(r => { r.group = ''; r.assigned = ''; });
 
-    if (opts.useUsGroup) {
-      const seaRows = usRows.filter(r => r.method === '海运');
+    if (opts.useUsGroup || manualSlow) {
+      // 春节备货慢船货件固定走天盛慢船，不占用普通 5 票组的天盛配额；手动勾选慢船时全部美国海运按 3 天盛 + 2 瑞易达分组。
+      const seaRows = usRows.filter(r => r.method === '海运' && (manualSlow || !(cnyEnabled && r.cnyWeek)));
       const groupedRows = new Set();
+      const effQuota = manualSlow ? 3 : opts.quota;
+      const effOther = manualSlow ? '瑞易达' : opts.other;
       let gid = 0;
       const assignGroup = (group) => {
         if (!group.length) return;
@@ -1890,7 +2111,7 @@
         const ordered = group.slice().sort((a, b) => (priority[a.zone] - priority[b.zone]) || (a.idx - b.idx));
         ordered.forEach((r, k) => {
           r.group = '第' + gid + '组';
-          r.assigned = k < opts.quota ? '天盛' : opts.other;
+          r.assigned = k < effQuota ? '天盛' : effOther;
           groupedRows.add(r);
         });
       };
@@ -1928,17 +2149,53 @@
         else if (r.method === '空运') r.carrier = opts.usAirCarrier || '天盛';
         else r.carrier = '';
 
-        // IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 是盛森提特例仓：海运即使超过天盛配额也强制归天盛。
-        if (r.method === '海运' && isTsSpecialWarehouse(r.wh)) r.carrier = '天盛';
+        // IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 是盛森提特例仓：海运即使超过天盛配额也强制归天盛（手动慢船模式按 3+2 分组，不强制）。
+        if (!manualSlow && r.method === '海运' && isTsSpecialWarehouse(r.wh)) r.carrier = '天盛';
       } else if (r.country === '加拿大') r.carrier = opts.caCarrier;
       else if (r.country === '英国') r.carrier = (r.method === '空运') ? '瑞易达' : opts.ukCarrier;
       else if (r.country === '德国') r.carrier = (r.method === '空运') ? '瑞易达' : opts.deCarrier;
-      else if (['法国', '意大利', '西班牙', '荷兰', '波兰'].indexOf(r.country) >= 0) r.carrier = '瑞易达';
+      else if (['法国', '意大利', '西班牙', '荷兰', '波兰'].indexOf(r.country) >= 0) r.carrier = opts.euCarrier || '瑞易达';
       else r.carrier = '待定';
 
       r.channel = r.carrier ? pickChannel(r, r.carrier, r.method, opts.airtype) : '';
       if (r.carrier && !r.channel) r.channel = '待确认（该货代无此渠道）';
       if (!r.carrier) r.channel = '待选货代';
+
+      // v1.6.14：凯琦资格判断（快速达：美国海运 + 站点支持 + 重量>50kg；T07：欧洲卡航 + 站点邮编支持 + 重量≥21kg）
+      r.kaiqiOk = false;
+      r.kaiqiNote = '';
+      if (r.carrier === '凯琦') {
+        let info = { ok: false, reason: '凯琦无此渠道' };
+        if (r.country === '美国' && r.method === '海运') info = kaiqiQuickCheck(r);
+        else if (['德国', '法国', '意大利', '西班牙', '荷兰', '波兰'].indexOf(r.country) >= 0 && r.method === '卡航') info = kaiqiEuCheck(r);
+        r.kaiqiOk = info.ok;
+        r.kaiqiNote = info.reason;
+        if (!info.ok) r.channel = '不可用（' + info.reason + '）';
+      }
+
+      // v1.6.13/v1.6.14：春节备货慢船 / 手动慢船
+      r.cnyApplied = false;
+      r.cnyTag = '';
+      r.cnyDate = '';
+      r.effWeek = 0;
+      if (manualSlow && r.country === '美国' && r.method === '海运') {
+        // 手动勾选慢船：3 天盛 + 2 瑞易达；天盛走海运盛稳达（站点不支持→海运盛稳提）；瑞易达渠道不变。
+        if (r.carrier === '天盛') r.channel = isSwdWarehouse(r.wh) ? '海运盛稳达' : '海运盛稳提';
+        r.cnyApplied = true;
+        r.effWeek = slowWeek;
+        r.cnyDate = cnyDateOf(slowWeek);
+        r.cnyTag = '慢船 第' + slowWeek + '周 · 预计送达 ' + (r.cnyDate || '未设置');
+      } else if (cnyEnabled && r.cnyWeek && r.country === '美国') {
+        // 商品备注自动识别春节备货：强制天盛慢船。
+        r.carrier = '天盛';
+        r.channel = isSwdWarehouse(r.wh) ? '海运盛稳达' : '海运盛稳提';
+        r.cnyApplied = true;
+        r.effWeek = r.cnyWeek;
+        r.cnyDate = cnyDateOf(r.cnyWeek);
+        r.cnyTag = '春节备货 第' + r.cnyWeek + '周 · 预计送达 ' + (r.cnyDate || '未设置');
+        r.group = '';
+        r.assigned = '';
+      }
     });
   }
 
@@ -1958,7 +2215,7 @@
       if (!g.ids.length) g.invalid = g.invalid || '缺父货件 id';
       if (!options.includes(g.channel)) g.invalid = g.invalid || '渠道未匹配';
     });
-    const order = { '天盛': 0, '瑞易达': 1, '铭运': 2 };
+    const order = { '天盛': 0, '瑞易达': 1, '铭运': 2, '凯琦': 3 };
     groups.sort((a, b) => (order[a.carrier] ?? 9) - (order[b.carrier] ?? 9));
     GEN_GROUPS = groups;
     if (!groups.length) {
@@ -1991,7 +2248,7 @@
         `<option value="${esc(c)}"${c === g.channel ? ' selected' : ''}>${esc(c)}</option>`).join('');
       const bad = g.invalid ? `<div class="bad">${esc(g.invalid)}</div>` : '';
       html += `<tr>
-        <td>${esc(g.warehouseName || ('仓库 ' + g.warehouseId))}${bad}</td>
+        <td>${esc(g.warehouseName || ('仓库 ' + g.warehouseId))}${bad}${g.arrivalDate ? `<div class="muted">${esc(g.slowNote || ('慢船 第' + g.cnyWeek + '周 · 到货 ' + g.arrivalDate))}</div>` : ''}</td>
         <td>${esc(g.carrier)}</td>
         <td><select data-gen-key="${esc(g.key)}">${options}</select></td>
         <td>${g.rows.length}</td>
@@ -2014,7 +2271,7 @@
       const key = r.carrier || '待分配';
       (groups[key] = groups[key] || []).push(r);
     });
-    const fixed = ['天盛', '瑞易达', '铭运', '待分配', '待定'];
+    const fixed = ['天盛', '瑞易达', '铭运', '凯琦', '待分配', '待定'];
     const keys = fixed.filter(k => groups[k]).concat(Object.keys(groups).filter(k => !fixed.includes(k)));
 
     const chips = keys.map(key => {
@@ -2037,10 +2294,11 @@
         else if (r.country === '美国' && !r.zone) warn = '<span class="warn">仓库未收录，请补邮编</span>';
         else if (r.methodMissing) warn = '<span class="warn">未识别运输方式，请选择</span>';
         if (r.channel && r.channel.indexOf('待确认') === 0) warn += ' <span class="bad">渠道待确认</span>';
+        if (r.channel && r.channel.indexOf('不可用') === 0) warn += ' <span class="bad">凯琦不可用</span>';
 
         let carrierCell;
         if (r.country === '美国') {
-          const options = ['天盛', '瑞易达', '铭运'].map(c =>
+          const options = ['天盛', '瑞易达', '铭运', '凯琦'].map(c =>
             `<option value="${esc(c)}"${r.carrier === c ? ' selected' : ''}>${esc(c)}</option>`).join('');
           carrierCell = `<select data-carrier-no="${esc(r.no)}" title="可单独改这一票；改组设置会重置">`
             + `<option value=""${r.carrier ? '' : ' selected'}>待选</option>${options}</select>`
@@ -2068,7 +2326,7 @@
           <td class="shipno">${esc(r.no)}</td><td>${esc(r.store || '')}</td><td>${esc(r.country || '')}</td>
           <td>${esc(r.wh || '')}</td><td>${zoneCell}</td><td>${methodCell}</td>
           <td>${carrierCell}</td><td class="ch">${esc(r.channel || '')}</td>
-          <td>${esc(r.basis || '')} ${warn}</td>
+          <td>${r.cnyApplied ? `<span class="group cny-tag">${esc(r.cnyTag)}</span> ` : ''}${esc(r.basis || '')} ${warn}</td>
         </tr>`;
       });
       html += `</tbody></table></section>`;
@@ -2120,6 +2378,7 @@
         rows.push({
           no,
           store: pick(item, ['shop_name', 'shopName', 'store_name', 'storeName', 'shop']),
+          batch: pick(item, ['batchNo', 'batch_no', 'batchNumber', 'batch_number', 'inbound_planid', 'inboundPlanId', 'inbound_plan_id', 'planId', 'plan_id']).trim(),
           creator: pick(item, ['create_opear', 'createOper', 'create_user', 'createUser', 'creator', 'create_name', 'createName']).trim(),
           referenceId: pick(item, ['reference_id', 'referenceId', 'reference_no', 'referenceNo', 'ref_id', 'refId']).trim(),
           deliveryNos: auditDeliveries(item),
@@ -2175,10 +2434,12 @@
       if (spText == null) spText = (text.match(/发货单\s*((?:SP[0-9A-Z]+[\s/、]*)+)/) || [])[1] || '';
       let creator = auditLabelValue(cell, '创建人');
       if (creator == null) creator = (text.match(/创建人\s*([^\s]+)/) || [])[1] || '';
+      const bm = text.match(/【([^【】]+)】/);
       seen.add(no);
       rows.push({
         no,
         store: '',
+        batch: bm ? bm[1].trim() : '',
         creator: String(creator || '').trim(),
         referenceId: String(ref || '').trim(),
         deliveryNos: String(spText).match(/SP[0-9A-Z]+/g) || [],
@@ -2248,7 +2509,7 @@
       box.innerHTML = '';
       return;
     }
-    let html = '<table><thead><tr><th>货件号</th><th>店铺</th><th>Reference ID</th><th>发货单号</th><th>最右侧状态</th><th>检查结果</th></tr></thead><tbody>';
+    let html = '<table><thead><tr><th>货件号</th><th>批次号</th><th>店铺</th><th>Reference ID</th><th>发货单号</th><th>最右侧状态</th><th>检查结果</th></tr></thead><tbody>';
     shown.forEach(r => {
       const refCell = r.referenceId ? esc(r.referenceId) : '（空）';
       const spCell = r.deliveryNos.length
@@ -2257,7 +2518,7 @@
       const statusFull = [r.statusText, r.statusCn].filter(Boolean).join(' ');
       const res = r.ok ? '<span class="audit-ok">正常</span>' : `<span class="audit-flag">异常：${esc(r.issues.join('、'))}</span>`;
       html += `<tr${r.ok ? '' : ' class="audit-bad"'}>`
-        + `<td class="audit-shipno">${esc(r.no)}</td><td>${esc(r.store || '')}</td>`
+        + `<td class="audit-shipno">${esc(r.no)}</td><td class="audit-batch">${esc(r.batch || '')}</td><td>${esc(r.store || '')}</td>`
         + `<td${r.referenceId ? '' : ' class="audit-miss"'}>${esc(refCell)}</td>`
         + `<td${r.deliveryNos.length ? '' : ' class="audit-miss"'}>${spCell}</td>`
         + `<td class="${r.shippedOk ? 'audit-ok' : 'audit-miss'}">${esc(statusFull || '（空）')}</td>`
@@ -2290,13 +2551,22 @@
   }
 
   function auditCopyText() {
-    const lines = ['货件号\t店铺\t创建人\tReference ID\t发货单号\t最右侧状态\t检查结果'];
+    const lines = ['货件号\t批次号\t店铺\t创建人\tReference ID\t发货单号\t最右侧状态\t检查结果'];
     AUDIT_ROWS.forEach(r => lines.push([
-      r.no, r.store || '', r.creator || '', r.referenceId || '', r.deliveryNos.join(' / ') || '',
+      r.no, r.batch || '', r.store || '', r.creator || '', r.referenceId || '', r.deliveryNos.join(' / ') || '',
       [r.statusText, r.statusCn].filter(Boolean).join(' '),
       r.ok ? '正常' : ('异常：' + r.issues.join('、'))
     ].join('\t')));
     return lines.join('\n');
+  }
+
+  function auditBatchText() {
+    const list = [];
+    AUDIT_ROWS.forEach(r => {
+      const b = String(r.batch || '').trim();
+      if (b && list.indexOf(b) < 0) list.push(b);
+    });
+    return list.join('\n');
   }
 
   // ---------- v1.6.12：海运慢船渠道判断（盛稳达 / 盛稳提） ----------
@@ -2310,7 +2580,7 @@
       if (r.country !== '美国' || r.method !== '海运') { skippedCount += 1; return; }
       const wh = String(r.wh || '').trim().toUpperCase();
       const base = wh.split('-')[0];
-      const hit = !!(SWD_SET[wh] || SWD_SET[base]);
+      const hit = isSwdWarehouse(wh);
       const zoneInfo = usRegion(wh, r.address || '');
       applicable.push({
         no: r.no, store: r.store || '', wh, zone: zoneInfo[0] || '',
@@ -2420,6 +2690,19 @@
       saveUserSettings();
     });
   });
+  // 春节备货慢船开关 / 预计送达日期变化：立即重算并保存。
+  ['#lca-cny-enable', '#lca-cny-w1', '#lca-cny-w2', '#lca-cny-w3'].forEach(sel => {
+    const el = $(sel);
+    if (el) el.addEventListener('change', () => { updateSlowBoatLabels(); render(); saveUserSettings(); });
+  });
+  // v1.6.14：主功能页签手动慢船开关 / 周次。
+  ['#lca-slowboat', '#lca-slowweek'].forEach(sel => {
+    const el = $(sel);
+    if (el) el.addEventListener('change', () => { updateSlowBoatLabels(); render(); saveUserSettings(); });
+  });
+  // 欧洲其他国家货代变化：重算并保存。
+  const euEl = $('#lca-eu');
+  if (euEl) euEl.addEventListener('change', () => { render(); saveUserSettings(); });
 
   genEl.addEventListener('change', (e) => {
     const sel = e.target.closest('select[data-gen-key]');
@@ -2505,6 +2788,26 @@
         try { document.execCommand('copy'); auditCopyBtn.textContent = '已复制'; } catch (_) { auditCopyBtn.textContent = '复制失败'; }
         ta.remove();
         setTimeout(() => { auditCopyBtn.textContent = '复制检查结果'; }, 1200);
+      }
+    });
+  }
+  const auditCopyBatchBtn = $('#lca-audit-copy-batch');
+  if (auditCopyBatchBtn) {
+    auditCopyBatchBtn.addEventListener('click', async () => {
+      if (!AUDIT_ROWS.length) return;
+      const text = auditBatchText();
+      if (!text) { auditCopyBatchBtn.textContent = '无批次号'; setTimeout(() => { auditCopyBatchBtn.textContent = '复制批次号'; }, 1200); return; }
+      try {
+        await navigator.clipboard.writeText(text);
+        auditCopyBatchBtn.textContent = '已复制';
+        setTimeout(() => { auditCopyBatchBtn.textContent = '复制批次号'; }, 1200);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); auditCopyBatchBtn.textContent = '已复制'; } catch (_) { auditCopyBatchBtn.textContent = '复制失败'; }
+        ta.remove();
+        setTimeout(() => { auditCopyBatchBtn.textContent = '复制批次号'; }, 1200);
       }
     });
   }
