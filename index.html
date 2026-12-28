@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>物流渠道判断助手 v1.6.14</title>
+  <title>物流渠道判断助手 v1.6.15</title>
   <style>
     :root { color-scheme: light; }
     body {
@@ -60,46 +60,34 @@
 <body>
   <div class="wrap">
     <div class="card">
-      <div class="badge">v1.6.14 · GitHub 自动更新</div>
+      <div class="badge">v1.6.15 · GitHub 自动更新</div>
       <h1>物流渠道判断助手</h1>
       <div class="sub">马帮 / Teambition 页面悬浮物流渠道判断，支持美国 5 票分组、逐票改货代、按货代分组展示，并自动填写到货时间。</div>
 
-      <h2>v1.6.14 更新</h2>
+      <h2>v1.6.15 更新</h2>
       <ul>
-        <li>第一页「自动生成发货单」新增「慢船」勾选 +「慢船周次（第1~3周）」选择：
+        <li>慢船到货时间调整为：第1周 <code>2027-01-31</code>、第2周 <code>2027-02-07</code>、第3周 <code>2027-02-14</code>
         <ul>
-        <li>勾选慢船后，美国海运按 5 票一组只发 <code>3 个天盛 + 2 个瑞易达</code>
+        <li>主功能「慢船」勾选后的第1~3周选项、发货单「到货时间」按新日期执行
         </li>
-        <li>天盛渠道改为 <code>海运盛稳达</code>；仓库站点不在盛稳达报价表则改 <code>海运盛稳提</code>
+        <li>「发货单生成设置 → 春节备货慢船设置」里的默认日期同步更新
         </li>
-        <li>瑞易达渠道保持不变（按原分区规则）
-        </li>
-        <li>生成的发货单「到货时间」按所选周次：第1周 <code>2027-02-07</code>、第2周 <code>2027-02-14</code>、第3周 <code>2027-02-21</code>（日期可在「发货单生成设置 → 春节备货慢船设置」里修改）
-        </li>
-        <li>结果表显示「慢船 第N周 · 预计送达 日期」标签；分组明细显示对应到货日期；自动生成时按周次分组
-        </li>
-        <li>慢船勾选状态、周次自动保存，下次打开继续生效
+        <li>旧版保存的旧默认日期（2027-02-07 / 2027-02-14 / 2027-02-21，未手动改过的）自动迁移到新默认日期；手动改过的日期保留
         </li></ul>
         </li>
-        <li>新增货代「凯琦」（凯琦物流）：
+        <li>凯琦不满足条件（站点 / 邮编 / 重量）时强制不给选，且不弹提示、不标红：
         <ul>
-        <li>渠道 <code>快速达</code>：美国海运；支持 57 个美国 FBA 仓库站点，且重量需大于 50kg（按装箱总重量，缺省取商品总重量）
+        <li>逐票货代下拉选「凯琦」：不满足条件的行选了自动还原回原货代，无任何提示
         </li>
-        <li>渠道 <code>T07-欧洲卡航递延-卡派</code>：欧洲卡航；支持 24 个站点 / 27 组站点+邮编，且重量需 21kg 以上
+        <li>批量选凯琦（本周另一家 / 德国货代 / 欧洲其他国家货代）时：满足条件的行正常用凯琦，不满足的行静默回退到默认货代（美国 → 瑞易达、德国 → 铭运、欧洲其他国家 → 瑞易达）
         </li>
-        <li>不满足条件时结果表显示「不可用（具体原因）」，不参与发货单生成
-        </li>
-        <li>凯琦可选项加入：「本周另一家」、德国货代、新增的「欧洲其他国家货代」、美国每票货代下拉
-        </li>
-        <li>默认渠道设置新增 6 条凯琦规则（美国海运美东/美中/美西快速达、德国卡航、6 号德国站卡航、欧洲其他国家卡航 T07）
+        <li>结果表不再出现「不可用（…）」「凯琦不可用」等负面提示
         </li></ul>
-        </li>
-        <li>「发货单生成设置」里识别选项、慢船设置、凯琦默认渠道均自动保存
         </li>
         <li>原「自动生成发货单 / 海运慢船判断 / 识别跑发票信息 / 发货单生成设置」及之前全部功能保持不变
         </li></ul>
 
-      <a class="btn" href="https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js">安装 / 更新 v1.6.14</a>
+      <a class="btn" href="https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js">安装 / 更新 v1.6.15</a>
       <div class="note">
         已安装旧版本的用户：打开 Tampermonkey 管理面板，对「物流渠道判断助手」点「检查更新」即可，无需重新安装。<br>
         新用户：先安装 Tampermonkey，再点上面的按钮。

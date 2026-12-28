@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         物流渠道判断助手
 // @namespace    local.logistics.channel
-// @version      1.6.14
+// @version      1.6.15
 // @homepageURL  https://kuangkuang202522.github.io/logistics-channel-assistant/
 // @updateURL    https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @downloadURL  https://raw.githubusercontent.com/kuangkuang202522/logistics-channel-assistant/main/logistics-channel-assistant.user.js
 // @supportURL   https://github.com/kuangkuang202522/logistics-channel-assistant/issues
-// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单；v1.6.4 美国海运到货时间改为按本周统一计算：下周三+20天，其他渠道不变；v1.6.5 英国空运、德国空运优先走瑞易达：英国空运VAT-CN / 欧洲空运VAT-CN；v1.6.6 面板底部新增「整页货件信息检查」：提取当前页全部货件，逐票检查 Reference ID 不能为空、发货单号（SP…）不能为空、最右侧状态显示 SHIPPED 已发货，异常标红并可复制结果；v1.6.7 整页检查：IN_TRANSIT 已发货也算正常；汇总右侧附异常货件号+创建人；默认只显示异常行（无异常则留空），可点按钮切换显示全部；v1.6.8 面板顶部改为三个切换页签「自动生成发货单 / 识别跑发票信息 / 发货单生成设置」，新增「发货单生成设置」：识别分组设置与每个国家/分区/运输方式/货代的默认渠道都可自主修改，自动保存到本机，下次打开继续生效；v1.6.9 简化「自动生成发货单」：下方分组明细表默认收起，只保留一行生成栏（确认并自动生成全部 + 查看分组明细），避免与上方渠道判断结果重复；分组明细仍可展开改渠道/单组生成；v1.6.10 「识别与分组设置」移回「自动生成发货单」页签顶部；页签做区分：「自动生成发货单」带主功能标识，「发货单生成设置」改为右侧齿轮自定义设置样式；v1.6.11 铭运卡航渠道统一选择「欧洲卡航-卡派递延（不包税）」（德国/6号德国站/英国/欧洲其他国家），旧版保存的未改动默认值自动跟随新默认；v1.6.12 新增页签「海运慢船判断」：按盛稳达报价表 59 个站点判断当前页美国海运货件，命中站点→盛稳达，否则→盛稳提；v1.6.13 新增春节备货慢船：商品备注含「装箱上M楼，第N周发」的货件强制天盛、渠道海运盛稳达（站点不支持则海运盛稳提），预计送达日期按第1/2/3周分别填 2月7日/2月14日/2月21日（可在设置里改）；识别跑发票信息新增批次号显示与复制；v1.6.14 主功能新增「慢船」勾选与第1~3周选择（美国海运3天盛+2瑞易达，天盛走海运盛稳达/盛稳提，瑞易达不变，到货时间按周）；新增货代「凯琦」：快速达（美国海运，站点+重量>50kg）、T07-欧洲卡航递延-卡派（欧洲卡航，站点+邮编+重量≥21kg）
+// @description  马帮/TB 页面悬浮物流渠道判断：自动读取当前页、美国5货件分组、加拿大分区、德英货代选择；支持按仓库+货代+渠道自动勾选货件并生成发货单；打印时自动隐藏面板；新增 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 特例仓与空运识别兜底；v1.4.0 默认0.5秒快速识别，识别不全时同一按钮手动切换全量识别；v1.4.1 只在 FBA 货件页显示，切到其他页面自动隐藏；v1.5.0 美国海运5票组支持逐票改货代（3票天盛+2票其他），美国空运默认天盛、可选瑞易达；v1.5.1 结果按货代分组展示；v1.5.2 德国/英国卡航统一选择「欧洲卡航-递延（不包税）」「英国卡航-递延（不包税）」渠道；v1.5.3 6号德国站保留包税渠道，其余德英卡航仍走递延（不包税）；v1.6.0 瑞易达英国卡航改「英国卡航VAT」，自动填到货时间：海运+27/空运+10/快递+7/卡航+25/铁路+25 天；v1.6.1 天盛海运特例仓 IM11/IAZ1/IWA6/LIT3/IMO1/ITX3/ICA3 一律盛森提；v1.6.2 修正6号德国站包税渠道被别名覆盖问题：6号德国卡航恢复包税渠道（铭运=欧洲卡航-包税、瑞易达=中欧卡航包税），不再被强制改成递延；v1.6.3 新增「本次只识别不生成」按钮：重新识别当前页并取消自动生成队列/自动提交，方便手工生成发货单；v1.6.4 美国海运到货时间改为按本周统一计算：下周三+20天，其他渠道不变；v1.6.5 英国空运、德国空运优先走瑞易达：英国空运VAT-CN / 欧洲空运VAT-CN；v1.6.6 面板底部新增「整页货件信息检查」：提取当前页全部货件，逐票检查 Reference ID 不能为空、发货单号（SP…）不能为空、最右侧状态显示 SHIPPED 已发货，异常标红并可复制结果；v1.6.7 整页检查：IN_TRANSIT 已发货也算正常；汇总右侧附异常货件号+创建人；默认只显示异常行（无异常则留空），可点按钮切换显示全部；v1.6.8 面板顶部改为三个切换页签「自动生成发货单 / 识别跑发票信息 / 发货单生成设置」，新增「发货单生成设置」：识别分组设置与每个国家/分区/运输方式/货代的默认渠道都可自主修改，自动保存到本机，下次打开继续生效；v1.6.9 简化「自动生成发货单」：下方分组明细表默认收起，只保留一行生成栏（确认并自动生成全部 + 查看分组明细），避免与上方渠道判断结果重复；分组明细仍可展开改渠道/单组生成；v1.6.10 「识别与分组设置」移回「自动生成发货单」页签顶部；页签做区分：「自动生成发货单」带主功能标识，「发货单生成设置」改为右侧齿轮自定义设置样式；v1.6.11 铭运卡航渠道统一选择「欧洲卡航-卡派递延（不包税）」（德国/6号德国站/英国/欧洲其他国家），旧版保存的未改动默认值自动跟随新默认；v1.6.12 新增页签「海运慢船判断」：按盛稳达报价表 59 个站点判断当前页美国海运货件，命中站点→盛稳达，否则→盛稳提；v1.6.13 新增春节备货慢船：商品备注含「装箱上M楼，第N周发」的货件强制天盛、渠道海运盛稳达（站点不支持则海运盛稳提），预计送达日期按第1/2/3周分别填 2月7日/2月14日/2月21日（可在设置里改）；识别跑发票信息新增批次号显示与复制；v1.6.14 主功能新增「慢船」勾选与第1~3周选择（美国海运3天盛+2瑞易达，天盛走海运盛稳达/盛稳提，瑞易达不变，到货时间按周）；新增货代「凯琦」：快速达（美国海运，站点+重量>50kg）、T07-欧洲卡航递延-卡派（欧洲卡航，站点+邮编+重量≥21kg）；v1.6.15 慢船到货时间改为第1周 2027-01-31、第2周 2027-02-07、第3周 2027-02-14；凯琦不满足条件时静默不给选（选了自动还原，不提示、不标红）
 // @author       local
 // @match        https://www.mabangerp.com/*
 // @match        https://amz1.mabangerp.com/*
@@ -197,11 +197,17 @@
     if (!(w >= 21)) return { ok: false, reason: '重量需21kg以上（当前 ' + (w || 0) + 'kg）' };
     return { ok: true, reason: '站点+邮编支持且重量≥21kg' };
   }
+  function kaiqiEligible(row) {
+    if (!row) return false;
+    if (row.country === '美国' && row.method === '海运') return kaiqiQuickCheck(row).ok;
+    if (['德国', '法国', '意大利', '西班牙', '荷兰', '波兰'].indexOf(row.country) >= 0 && row.method === '卡航') return kaiqiEuCheck(row).ok;
+    return false;
+  }
 
   // ---------- v1.6.13：春节备货慢船 ----------
   // 商品备注（printRemark）含「装箱上M楼，第N周发」→ 春节备货，走慢船：
   // 天盛 + 海运盛稳达（仓库不在盛稳达报价表则海运盛稳提）；预计送达日期按第N周取值。
-  const CNY_DEFAULT_DATES = { '1': '2027-02-07', '2': '2027-02-14', '3': '2027-02-21' };
+  const CNY_DEFAULT_DATES = { '1': '2027-01-31', '2': '2027-02-07', '3': '2027-02-14' };
   function cnWeekNumber(text) {
     const s = String(text || '').trim();
     if (/^\d+$/.test(s)) return parseInt(s, 10) || 0;
@@ -353,7 +359,7 @@
     methodSel: 'auto', useUsGroup: true, quota: 3, other: '瑞易达',
     airtype: '普货', usAirCarrier: '天盛', deCarrier: '铭运', ukCarrier: '瑞易达', caCarrier: '铭运',
     euCarrier: '瑞易达', slowBoat: false, slowWeek: '1',
-    cnyEnable: true, cnyW1: '2027-02-07', cnyW2: '2027-02-14', cnyW3: '2027-02-21'
+    cnyEnable: true, cnyW1: '2027-01-31', cnyW2: '2027-02-07', cnyW3: '2027-02-14'
   };
   let USER_SETTINGS = {};
 
@@ -1514,9 +1520,9 @@
               <label><input type="checkbox" id="lca-slowboat"> 慢船</label>
               <label>慢船周次
                 <select id="lca-slowweek">
-                  <option value="1">第1周（2027-02-07）</option>
-                  <option value="2">第2周（2027-02-14）</option>
-                  <option value="3">第3周（2027-02-21）</option>
+                  <option value="1">第1周（2027-01-31）</option>
+                  <option value="2">第2周（2027-02-07）</option>
+                  <option value="3">第3周（2027-02-14）</option>
                 </select>
               </label>
               <span class="lca-hint" style="margin-top:0">勾选后：美国海运只发 3 天盛 + 2 瑞易达；天盛走海运盛稳达（站点不支持则海运盛稳提）；瑞易达渠道不变；到货时间按所选周次。</span>
@@ -1569,9 +1575,9 @@
               <label><input type="checkbox" id="lca-cny-enable" checked> 启用春节备货慢船</label>
             </div>
             <div class="lca-row">
-              <label>第1周发 预计送达 <input type="date" id="lca-cny-w1" value="2027-02-07"></label>
-              <label>第2周发 预计送达 <input type="date" id="lca-cny-w2" value="2027-02-14"></label>
-              <label>第3周发 预计送达 <input type="date" id="lca-cny-w3" value="2027-02-21"></label>
+              <label>第1周发 预计送达 <input type="date" id="lca-cny-w1" value="2027-01-31"></label>
+              <label>第2周发 预计送达 <input type="date" id="lca-cny-w2" value="2027-02-07"></label>
+              <label>第3周发 预计送达 <input type="date" id="lca-cny-w3" value="2027-02-14"></label>
             </div>
             <div class="lca-hint">商品备注（printRemark）含「装箱上M楼，第N周发」或「海运慢船：装箱上M楼，第N周」的货件按春节备货慢船处理；主功能页签勾选「慢船」后也按所选周次取这里的日期。仓库在盛稳达报价表 → 海运盛稳达，否则 → 海运盛稳提；生成发货单时「到货时间」按对应周的预计送达日期填写。改完自动保存，下次打开继续生效。</div>
           </div>
@@ -1934,7 +1940,13 @@
 
   // ---------- v1.6.8：发货单生成设置（识别选项 + 默认渠道，改完自动保存） ----------
   function applyUiOptionsFromSettings() {
-    const opt = Object.assign({}, DEFAULT_UI_OPTIONS, (USER_SETTINGS && USER_SETTINGS.options) || {});
+    const savedOptions = (USER_SETTINGS && USER_SETTINGS.options) || {};
+    const opt = Object.assign({}, DEFAULT_UI_OPTIONS, savedOptions);
+    // v1.6.15：旧版保存的默认预计送达日期（未改过）迁移到新的周次日期。
+    const LEGACY_CNY_DATE_DEFAULTS = { cnyW1: '2027-02-07', cnyW2: '2027-02-14', cnyW3: '2027-02-21' };
+    ['cnyW1', 'cnyW2', 'cnyW3'].forEach(k => {
+      if (savedOptions[k] === LEGACY_CNY_DATE_DEFAULTS[k]) opt[k] = DEFAULT_UI_OPTIONS[k];
+    });
     const setSelect = (sel, value) => {
       const el = $(sel);
       if (!el) return;
@@ -2157,21 +2169,17 @@
       else if (['法国', '意大利', '西班牙', '荷兰', '波兰'].indexOf(r.country) >= 0) r.carrier = opts.euCarrier || '瑞易达';
       else r.carrier = '待定';
 
+      // v1.6.15：凯琦不满足条件（站点 / 邮编 / 重量）时静默不选凯琦，回退到该场景的默认货代，不提示、不标红。
+      if (r.carrier === '凯琦' && !kaiqiEligible(r)) {
+        if (r.country === '美国') r.carrier = '瑞易达';
+        else if (r.country === '德国') r.carrier = (opts.deCarrier && opts.deCarrier !== '凯琦') ? opts.deCarrier : DEFAULT_UI_OPTIONS.deCarrier;
+        else if (['法国', '意大利', '西班牙', '荷兰', '波兰'].indexOf(r.country) >= 0) r.carrier = (opts.euCarrier && opts.euCarrier !== '凯琦') ? opts.euCarrier : '瑞易达';
+        else r.carrier = '';
+      }
+
       r.channel = r.carrier ? pickChannel(r, r.carrier, r.method, opts.airtype) : '';
       if (r.carrier && !r.channel) r.channel = '待确认（该货代无此渠道）';
       if (!r.carrier) r.channel = '待选货代';
-
-      // v1.6.14：凯琦资格判断（快速达：美国海运 + 站点支持 + 重量>50kg；T07：欧洲卡航 + 站点邮编支持 + 重量≥21kg）
-      r.kaiqiOk = false;
-      r.kaiqiNote = '';
-      if (r.carrier === '凯琦') {
-        let info = { ok: false, reason: '凯琦无此渠道' };
-        if (r.country === '美国' && r.method === '海运') info = kaiqiQuickCheck(r);
-        else if (['德国', '法国', '意大利', '西班牙', '荷兰', '波兰'].indexOf(r.country) >= 0 && r.method === '卡航') info = kaiqiEuCheck(r);
-        r.kaiqiOk = info.ok;
-        r.kaiqiNote = info.reason;
-        if (!info.ok) r.channel = '不可用（' + info.reason + '）';
-      }
 
       // v1.6.13/v1.6.14：春节备货慢船 / 手动慢船
       r.cnyApplied = false;
@@ -2665,7 +2673,11 @@
       }
     } else if (t.matches('select[data-carrier-no]')) {
       const row = ROWS.find(r => r.no === t.getAttribute('data-carrier-no'));
-      if (row) { row.manualCarrier = t.value; row.carrierTouched = true; render(); }
+      if (row) {
+        // v1.6.15：凯琦不满足条件时不选（静默还原，无提示）。
+        if (t.value === '凯琦' && !kaiqiEligible(row)) { render(); return; }
+        row.manualCarrier = t.value; row.carrierTouched = true; render();
+      }
     } else if (t.matches('select[data-cazone-no]')) {
       const row = ROWS.find(r => r.no === t.getAttribute('data-cazone-no'));
       if (row) { row.manualZone = t.value; render(); }
